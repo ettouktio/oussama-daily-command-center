@@ -363,13 +363,13 @@ ul.clean li::before{content:'✓';position:absolute;right:0;top:10px;width:24px;
   </div>
   <nav class="nav__menu" id="navMenu" aria-label="قائمة الأقسام">
     <div class="nav__label">نظام اليوم</div>
-    <button class="nav__item active" data-go="dash" role="menuitem"><span class="ic">◈</span> لوحة اليوم</button>
-    <button class="nav__item" data-go="worship" role="menuitem"><span class="ic">☪</span> العبادات والمعتادات</button>
-    <button class="nav__item" data-go="tasks" role="menuitem"><span class="ic">▤</span> المهام والمهمات</button>
-    <button class="nav__item" data-go="focus" role="menuitem"><span class="ic">◷</span> الوقت والتركيز</button>
-    <button class="nav__item" data-go="goals" role="menuitem"><span class="ic">◎</span> الأهداف والنتائج</button>
-    <button class="nav__item" data-go="review" role="menuitem"><span class="ic">✎</span> المراجعة اليومية</button>
-    <button class="nav__item" data-go="stats" role="menuitem"><span class="ic">▥</span> الإحصائيات والبيانات</button>
+    <button class="nav__item active" data-go="dash"><span class="ic">◈</span> لوحة اليوم</button>
+    <button class="nav__item" data-go="worship"><span class="ic">☪</span> العبادات والمعتادات</button>
+    <button class="nav__item" data-go="tasks"><span class="ic">▤</span> المهام والمهمات</button>
+    <button class="nav__item" data-go="focus"><span class="ic">◷</span> الوقت والتركيز</button>
+    <button class="nav__item" data-go="goals"><span class="ic">◎</span> الأهداف والنتائج</button>
+    <button class="nav__item" data-go="review"><span class="ic">✎</span> المراجعة اليومية</button>
+    <button class="nav__item" data-go="stats"><span class="ic">▥</span> الإحصائيات والبيانات</button>
   </nav>
   <div class="nav__footer">نظام مبني على: حظر الوقت، بومودورو، مصفوفة أيزنهاور، عادات متسلسلة، ومراجعة أسبوعية.<br>باسم اسامة التكتي · Oussama Ettoukti</div>
 </aside>
@@ -391,7 +391,7 @@ ul.clean li::before{content:'✓';position:absolute;right:0;top:10px;width:24px;
     </div>
   </header>
 
-  <div class="content">
+  <div class="content" role="main">
     <!-- DASH -->
     <section class="view active" data-view="dash" aria-labelledby="dashTitle">
       <div class="card hero" role="region" aria-label="ملخص اليوم">
