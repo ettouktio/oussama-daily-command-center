@@ -744,7 +744,7 @@ function timerComplete(){
   if(isRunning){clearInterval(timerId);timerId=setInterval(timerTick,1000)}
 }
 $("#tStart").onclick=()=>{if(!isRunning){if(timeLeft===0)timeLeft=state.timer.focus*60;isRunning=true;timerId=setInterval(timerTick,1000);toast("بومودورو بدأ — ركز!")}};
-$("#tPause").onclick=()=>{if(isRunning){clearInterval(timerId);isRunning=false;toast("مؤقت"))}};
+$("#tPause").onclick=()=>{if(isRunning){clearInterval(timerId);isRunning=false;toast("مؤقت إيقاف")}};
 $("#tReset").onclick=()=>{clearInterval(timerId);isRunning=false;currentMode="focus";timeLeft=state.timer.focus*60;updateClock();$("#timerMode").textContent="تركيز · "+state.timer.focus+" دقيقة";toast("أُعيد ضبط المؤقت")};
 $("#add25").onclick=()=>{const min=25;sessions().push({id:sid(),min,label:"وحدة يدوية"});save();renderFocus();toast("أضيفت 25 دقيقة")};
 $("#setSave").onclick=()=>{state.timer.focus=clampMin($("#setFocus").value,25);state.timer.short=clampMin($("#setShort").value,5,120);state.timer.long=clampMin($("#setLong").value,15,120);state.timer.interval=clampMin($("#setInterval").value,4,12);save();renderFocus();toast("حُفظ الضبط")};
