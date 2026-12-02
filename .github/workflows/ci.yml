@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate static site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Required files
+        run: |
+          set -e
+          for f in index.html 404.html robots.txt sitemap.xml manifest.webmanifest sw.js favicon.svg LICENSE; do
+            test -f "$f" || { echo "::error::Missing required file: $f"; exit 1; }
+          done
+          echo "All required files present."
+
+      - name: HTML sanity checks
+        run: |
+          set -e
+          grep -qi "<!doctype html>" index.html || { echo "::error::Missing doctype"; exit 1; }
+          grep -qi "</html>" index.html || { echo "::error::Missing closing html tag"; exit 1; }
+          if grep -RnE "^(<<<<<<<|=======|>>>>>>>)" --include="*.html" --include="*.md" .; then
+            echo "::error::Merge conflict markers found"; exit 1
+          fi
+          echo "HTML sanity checks passed."
+
+      - name: Local reference check
+        run: |
+          python3 - <<'PY'
+          import re, os, sys
+          html = open('index.html', encoding='utf-8').read()
+          missing = []
+          for m in re.finditer(r'(?:href|src)="([^"#]+)"', html):
+              p = m.group(1)
+              if p.startswith(('http', 'mailto:', 'tel:', 'data:', 'javascript:')):
+                  continue
+              p = p.split('?')[0]
+              if not os.path.exists(p):
+                  missing.append(p)
+          if missing:
+              print('Missing local references:', sorted(set(missing)))
+              sys.exit(1)
+          print('All local references exist.')
+          PY
+
+      - name: Manifest & sitemap JSON/XML sanity
+        run: |
+          python3 - <<'PY'
+          import json, xml.etree.ElementTree as ET
+          json.load(open('manifest.webmanifest', encoding='utf-8'))
+          ET.parse('sitemap.xml')
+          print('manifest.webmanifest and sitemap.xml are valid.')
+          PY

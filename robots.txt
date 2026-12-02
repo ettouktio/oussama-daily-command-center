@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ettouktio.github.io/oussama-daily-command-center/sitemap.xml
