@@ -91,6 +91,8 @@ python3 -m http.server 8080
 
 [MIT](LICENSE) © 2026 Oussama Ettoukti
 
+🌐 [الموقع الشخصي للمطوّر](https://ettouktio.github.io/)
+
 ---
 
 <p align="center"><sub>صُمِّم وبُني بعناية — <a href="https://github.com/ettouktio">@ettouktio</a></sub></p>
