@@ -778,7 +778,7 @@ function allPrayers(k){const d=state.days[k];return !!d&&PRAYERS.every(p=>d.pray
 
 function renderDash(){
   const s=score();const h=new Date().getHours();
-  $("#todayDate")?.textContent=new Intl.DateTimeFormat("ar",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+  const td=$("#todayDate");if(td)td.textContent=new Intl.DateTimeFormat("ar",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
   $("#greeting").textContent=(h<12?"صباح الخير":h<17?"مساء الخير":"مساء الخير")+"، اسامة.";
   $("#dashPct").textContent=s+"%";$("#dashRing").style.setProperty("--pct",s);
   $("#chipScore").textContent="النتيجة "+s+"%";
