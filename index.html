@@ -165,7 +165,7 @@ p{color:var(--text-silver)}
 /* Mobile Menu Toggle */
 .nav__toggle{display:none;width:48px;height:48px;border-radius:var(--radius-sm);align-items:center;justify-content:center;color:var(--text-silver);background:var(--bg-card);border:1px solid var(--border-subtle);position:fixed;left:24px;top:50%;transform:translateY(-50%);z-index:1100;box-shadow:var(--shadow-md)}
 .nav__toggle:hover{background:var(--bg-card-hover);color:var(--accent-gold)}
-.nav__toggle svg{width:26px;height:26px;stroke-width:2.5;transition:transform var(--transition-base)}
+.nav__toggle svg{width:26px;height:26px;stroke-width:2.5;transition:transform var(--transition-base);pointer-events:none}
 .nav__toggle[aria-expanded="true"] svg{transform:rotate(90deg)}
 .mobile-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);opacity:0;visibility:hidden;transition:all var(--transition-base);z-index:950}
 .mobile-overlay.visible{opacity:1;visibility:visible}
