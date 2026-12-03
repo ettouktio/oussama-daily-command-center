@@ -59,7 +59,7 @@
   --card-hover:#242444;
   --ink:#f5f0e1;
   --ink-soft:#c9c0a8;
-  --muted:#8b836b;
+  --muted:#b8b090;
   --accent-gold:#d4a843;
   --accent-gold-bright:#f0c85a;
   --accent-gold-dim:#b8903a;
@@ -355,7 +355,7 @@ input[type=checkbox],input[type=radio]{width:24px;height:24px;accent-color:var(-
 }
 .prayer.done .tick{background:var(--accent-teal);border-color:var(--accent-teal);color:#0f0f1a;transform:scale(1.1) rotate(5deg)}
 .prayer .nm{font-size:1.125rem;font-weight:700;color:var(--ink);font-family:var(--font-ar)}
-.prayer .tm{font-size:.8125rem;color:var(--muted);font-family:var(--font-mono)}
+.prayer .tm{font-size:.8125rem;color:var(--accent-gold-dim);font-family:var(--font-mono)}
 .prayer .time{margin-right:auto;font-family:var(--font-mono);font-size:.9375rem;color:var(--accent-gold);font-weight:600;background:rgba(212,168,67,.1);padding:6px 14px;border-radius:50px}
 .prayer.fajr .time{background:rgba(240,200,90,.15);color:#f0c85a}
 .prayer.dhuhr .time{background:rgba(212,168,67,.15);color:#d4a843}
@@ -499,6 +499,9 @@ ul.clean li::before{content:'◆';position:absolute;right:0;top:14px;width:32px;
   .timer .ctrl{flex-direction:column}
   .timer .ctrl .btn{width:100%}
 }
+.lang-btn:hover{color:var(--accent-gold)!important;background:rgba(212,168,67,.1)!important}
+.lang-btn.active{color:var(--accent-gold)!important;background:rgba(212,168,67,.2)!important}
+.lang-btn:focus-visible{outline:2px solid var(--accent-gold);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -524,6 +527,11 @@ ul.clean li::before{content:'◆';position:absolute;right:0;top:14px;width:32px;
       <button class="nav-item" data-go="stats" role="tab" aria-selected="false"><span class="ic">▥</span><span>الإحصائيات</span></button>
       <button class="nav-item nav-cta" data-go="worship">سجّل صلاة</button>
     </nav>
+    <div class="lang-switcher" id="langSwitcher" role="group" aria-label="اختيار اللغة" style="display:flex;align-items:center;gap:4px;padding:4px;background:var(--bg-elev);border:1px solid var(--border);border-radius:4px">
+      <button class="lang-btn active" data-lang="ar" aria-pressed="true" style="padding:6px 12px;font-family:var(--font-mono);font-weight:600;font-size:.625rem;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-gold-dim);background:transparent;border:none;border-radius:2px;cursor:pointer;transition:all .15s">AR</button>
+      <button class="lang-btn" data-lang="en" aria-pressed="false" style="padding:6px 12px;font-family:var(--font-mono);font-weight:600;font-size:.625rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:transparent;border:none;border-radius:2px;cursor:pointer;transition:all .15s">EN</button>
+      <button class="lang-btn" data-lang="fr" aria-pressed="false" style="padding:6px 12px;font-family:var(--font-mono);font-weight:600;font-size:.625rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:transparent;border:none;border-radius:2px;cursor:pointer;transition:all .15s">FR</button>
+    </div>
     <div class="topnav-actions" style="display:flex;align-items:center;gap:8px">
       <button class="btn btn-ghost btn-sm" id="btnExport" aria-label="تصدير البيانات">↓ تصدير</button>
       <button class="btn btn-ghost btn-sm" id="btnImport" aria-label="استيراد البيانات">↑ استيراد</button>
@@ -906,6 +914,26 @@ $("#menuToggle").onclick=()=>{$("#mobileDrawer").classList.add("open");$("#mobil
 $("#drawerClose").onclick=()=>{$("#mobileDrawer").classList.remove("open");$("#mobileOverlay").classList.remove("visible");$("#menuToggle").setAttribute("aria-expanded","false")};
 $("#mobileOverlay").onclick=()=>{$("#mobileDrawer").classList.remove("open");$("#mobileOverlay").classList.remove("visible");$("#menuToggle").setAttribute("aria-expanded","false")};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#mobileDrawer").classList.remove("open");$("#mobileOverlay").classList.remove("visible");$("#menuToggle").setAttribute("aria-expanded","false")}});
+var langSwitcher = $("#langSwitcher");
+  if (langSwitcher) {
+    var langBtns = $$(".lang-btn");
+    var currentLang = localStorage.getItem('lang') || 'ar';
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      langBtns.forEach(function(btn) {
+        var isActive = btn.dataset.lang === lang;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+      document.documentElement.lang = lang;
+      document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    }
+    setLang(currentLang);
+    langBtns.forEach(function(btn) {
+      btn.onclick = function() { setLang(this.dataset.lang); };
+    });
+  }
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
 </body>
