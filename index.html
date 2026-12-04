@@ -141,7 +141,8 @@ p{color:var(--ink-soft)}
   box-shadow:var(--shadow),var(--shadow-glow);
   border-color:transparent;
 }
-.btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 50px rgba(0,0,0,.5),var(--shadow-glow)}
+.btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 50px rgba(0,0,0,.5),var(--shadow-glow);color:#0f0f1a}
+.btn-primary:active{transform:translateY(-1px) scale(1.01)}
 .btn-secondary{
   background:transparent;
   color:var(--ink);
@@ -152,11 +153,15 @@ p{color:var(--ink-soft)}
   color:#0f0f1a;
   border-color:var(--accent-gold);
 }
-.btn-ghost{color:var(--ink-soft);padding:10px 16px;border:none}
-.btn-ghost:hover{color:var(--accent-gold);background:rgba(212,168,67,.1);border-radius:50px}
+.btn-secondary:active{background:var(--accent-gold-dim)}
+.btn-ghost{color:var(--ink);padding:10px 16px;border:2px solid transparent}
+.btn-ghost:hover{color:#0f0f1a;background:var(--accent-gold);border-color:var(--accent-gold);border-radius:50px}
+.btn-ghost:focus-visible{outline:2px solid var(--accent-gold);outline-offset:3px}
 .btn-sm{padding:10px 20px;font-size:.8125rem}
 .btn-danger{background:transparent;color:var(--accent-coral);border:2px solid var(--accent-coral)}
 .btn-danger:hover{background:var(--accent-coral);color:#0f0f1a}
+.btn-danger:active{background:var(--accent-coral);opacity:.9}
+.btn:disabled,.btn[disabled]{opacity:.5;cursor:not-allowed;pointer-events:none}
 
 /* ===== Top Navigation Bar (not sidebar) ===== */
 .topnav{
@@ -196,11 +201,14 @@ p{color:var(--ink-soft)}
 .nav-item .ic{width:22px;text-align:center;font-size:1.125rem;color:var(--accent-gold);position:relative;z-index:1}
 .nav-item:hover,.nav-item:focus-visible,.nav-item.active{color:#0f0f1a}
 .nav-cta{background:linear-gradient(135deg,var(--accent-gold),var(--accent-gold-dim));color:#0f0f1a;font-weight:700;padding:12px 24px;box-shadow:0 6px 20px rgba(212,168,67,.3);border:none}
-.nav-cta:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.nav-cta:hover{background:linear-gradient(135deg,var(--accent-gold-bright),var(--accent-gold));transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,168,67,.4)}
+.nav-cta:active{transform:translateY(0)}
 .nav-cta::before{display:none}
+.nav-cta:focus-visible{outline:2px solid var(--accent-gold);outline-offset:3px}
 
-.menu-toggle{display:none;width:48px;height:48px;border-radius:50%;align-items:center;justify-content:center;color:var(--ink-soft);background:var(--card);border:1px solid var(--border);z-index:1100}
-.menu-toggle:hover{background:var(--card-hover);color:var(--accent-gold)}
+.menu-toggle{display:none;width:48px;height:48px;border-radius:50%;align-items:center;justify-content:center;color:var(--ink);background:var(--card);border:1px solid var(--border);z-index:1100}
+.menu-toggle:hover{background:var(--accent-gold);color:#0f0f1a;border-color:var(--accent-gold)}
+.menu-toggle:focus-visible{outline:2px solid var(--accent-gold);outline-offset:2px}
 .menu-toggle svg{width:24px;height:24px;stroke-width:2.5;pointer-events:none}
 
 /* Mobile drawer */
@@ -213,11 +221,14 @@ p{color:var(--ink-soft)}
 .mobile-drawer.open{transform:translateX(0)}
 .drawer-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border)}
 .drawer-title{font-weight:700;font-size:1.125rem;color:var(--ink)}
-.drawer-close{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink-soft);background:var(--card);border:1px solid var(--border)}
-.drawer-close:hover{background:var(--card-hover);color:var(--accent-gold)}
+.drawer-close{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--card);border:1px solid var(--border)}
+.drawer-close:hover{background:var(--accent-gold);color:#0f0f1a;border-color:var(--accent-gold)}
+.drawer-close:focus-visible{outline:2px solid var(--accent-gold);outline-offset:2px}
 .drawer-menu{flex:1;padding:20px 16px;overflow-y:auto}
-.drawer-item{display:flex;align-items:center;gap:14px;width:100%;padding:16px 20px;border-radius:var(--radius-sm);font-weight:500;font-size:1rem;color:var(--ink-soft);text-align:right;transition:all .2s}
-.drawer-item:hover,.drawer-item.active{background:rgba(212,168,67,.1);color:var(--accent-gold)}
+.drawer-item{display:flex;align-items:center;gap:14px;width:100%;padding:16px 20px;border-radius:var(--radius-sm);font-weight:500;font-size:1rem;color:var(--ink-soft);text-align:right;transition:all .2s;border:1px solid transparent}
+.drawer-item:hover{background:rgba(212,168,67,.15);color:var(--accent-gold);border-color:var(--accent-gold);transform:translateX(-4px)}
+.drawer-item.active{background:rgba(212,168,67,.1);color:var(--accent-gold);border-color:var(--accent-gold)}
+.drawer-item:focus-visible{outline:2px solid var(--accent-gold);outline-offset:2px}
 .drawer-item .ic{width:28px;text-align:center;font-size:1.25rem;color:var(--accent-gold)}
 .drawer-footer{padding:20px 24px;border-top:1px solid var(--border);font-size:.8125rem;color:var(--muted);line-height:1.8;text-align:center}
 
@@ -539,9 +550,9 @@ ul.clean li::before{content:'◆';position:absolute;right:0;top:14px;width:32px;
   .timer .ctrl{flex-direction:column}
   .timer .ctrl .btn{width:100%}
 }
-.lang-btn:hover{color:var(--accent-gold)!important;background:rgba(212,168,67,.15)!important;transform:scale(1.05)}
-.lang-btn.active{color:var(--accent-gold)!important;background:rgba(212,168,67,.2)!important}
-.lang-btn.active:hover{color:var(--accent-gold)!important;background:rgba(212,168,67,.25)!important}
+.lang-btn{color:var(--ink-soft);background:transparent;border:1px solid transparent;padding:6px 12px;font-family:var(--font-mono);font-weight:600;font-size:.625rem;letter-spacing:.05em;text-transform:uppercase;border-radius:2px;cursor:pointer;transition:all .15s}
+.lang-btn:hover{color:#0f0f1a;background:var(--accent-gold);border-color:var(--accent-gold);transform:scale(1.05)}
+.lang-btn.active{color:#0f0f1a;background:var(--accent-gold);border-color:var(--accent-gold)}
 .lang-btn:focus-visible{outline:2px solid var(--accent-gold);outline-offset:2px}
 </style>
 </head>
