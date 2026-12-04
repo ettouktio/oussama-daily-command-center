@@ -253,8 +253,15 @@ p{color:var(--ink-soft)}
   z-index:-1;
 }
 @media(hover:hover){
-  .card:hover{transform:translateY(-4px);border-color:transparent}
+  .card:hover{
+    transform:translateY(-4px);
+    border-color:transparent;
+    box-shadow:0 12px 40px rgba(0,0,0,.4), 0 0 0 1px var(--accent-gold);
+    background:var(--card-hover);
+  }
   .card:hover::before{opacity:1}
+  .card:hover .sub{color:var(--ink)}
+  .card:hover h3::before{background:linear-gradient(to left,var(--accent-gold-bright),transparent)}
 }
 .card h3{
   margin:0 0 18px;font-size:1.125rem;font-weight:700;color:var(--ink);
@@ -345,7 +352,16 @@ input[type=checkbox],input[type=radio]{width:24px;height:24px;accent-color:var(-
   clip-path:polygon(0 12px, 12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
   position:relative;overflow:hidden;
 }
-@media(hover:hover){.prayer:hover{border-color:var(--accent-gold);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.3)}}
+@media(hover:hover){
+  .prayer:hover{
+    border-color:var(--accent-gold);
+    transform:translateY(-3px);
+    box-shadow:0 12px 30px rgba(0,0,0,.3), 0 0 0 1px var(--accent-gold);
+    background:var(--card-hover);
+  }
+  .prayer:hover .tm{color:var(--accent-gold-bright)}
+  .prayer:hover .time{background:rgba(212,168,67,.2);transform:scale(1.02)}
+}
 .prayer.done{background:linear-gradient(180deg,rgba(26,188,156,.1),rgba(26,188,156,.05));border-color:rgba(26,188,156,.4)}
 .prayer .tick{
   width:48px;height:48px;border:2px solid var(--accent-gold);
@@ -364,8 +380,15 @@ input[type=checkbox],input[type=radio]{width:24px;height:24px;accent-color:var(-
 .prayer.isha .time{background:rgba(155,89,182,.15);color:#9b59b6}
 
 /* Habits */
-.habit{display:flex;align-items:center;gap:14px;padding:14px 12px;margin:0 -12px;border-radius:10px;transition:background .2s;border-bottom:1px solid var(--border)}
-@media(hover:hover){.habit:hover{background:rgba(212,168,67,.07)}}
+.habit{display:flex;align-items:center;gap:14px;padding:14px 12px;margin:0 -12px;border-radius:10px;transition:all .2s;border-bottom:1px solid var(--border)}
+@media(hover:hover){
+  .habit:hover{
+    background:rgba(212,168,67,.1);
+    transform:translateX(-4px);
+    border-color:var(--accent-gold);
+  }
+  .habit:hover .st{background:var(--accent-teal);color:#0f0f1a}
+}
 .habit input{width:26px;height:26px;cursor:pointer;accent-color:var(--accent-teal)}
 .habit .st{margin-right:auto;font-size:.75rem;color:var(--accent-teal);background:rgba(26,188,156,.1);padding:4px 12px;border-radius:50px;font-weight:600}
 
@@ -373,7 +396,14 @@ input[type=checkbox],input[type=radio]{width:24px;height:24px;accent-color:var(-
 .matrix{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:768px){.matrix{grid-template-columns:1fr}}
 .quad{border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px;background:var(--card);min-height:220px;transition:all .3s;clip-path:polygon(0 10px, 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%)}
-@media(hover:hover){.quad:hover{box-shadow:0 12px 30px rgba(0,0,0,.3)}}
+@media(hover:hover){
+  .quad:hover{
+    box-shadow:0 12px 30px rgba(0,0,0,.3), 0 0 0 1px var(--accent-gold);
+    background:var(--card-hover);
+    transform:translateY(-3px);
+  }
+  .quad:hover h4{color:var(--accent-gold)}
+}
 .quad h4{margin:0 0 14px;font-size:.875rem;color:var(--ink);display:flex;justify-content:space-between;align-items:center;font-weight:700}
 .quad q1{border-top:3px solid var(--accent-coral)}.quad q2{border-top:3px solid var(--accent-gold)}.quad q3{border-top:3px solid var(--accent-gold-bright)}.quad q4{border-top:3px solid var(--muted)}
 .quad .count{font-family:var(--font-mono);font-size:.75rem;color:var(--muted);background:var(--bg);padding:4px 10px;border-radius:50px}
@@ -405,7 +435,17 @@ input[type=checkbox],input[type=radio]{width:24px;height:24px;accent-color:var(-
 
 /* Goals */
 .goal{border:1px solid var(--border);border-radius:var(--radius-sm);padding:22px;background:var(--card);transition:all .3s;clip-path:polygon(0 10px, 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%)}
-@media(hover:hover){.goal:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.3)}}
+@media(hover:hover){
+  .goal:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 30px rgba(0,0,0,.3), 0 0 0 1px var(--accent-gold);
+    background:var(--card-hover);
+    border-color:var(--accent-gold);
+  }
+  .goal:hover .ttl{color:var(--accent-gold)}
+  .goal:hover .kr{color:var(--ink)}
+  .goal:hover .area{background:var(--accent-gold);color:#0f0f1a}
+}
 .goal .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px}
 .goal .area{font-size:.75rem;color:var(--accent-gold);background:rgba(212,168,67,.1);padding:4px 12px;border-radius:50px;font-weight:600}
 .goal .ttl{font-size:1.125rem;font-weight:700;color:var(--ink)}
@@ -499,8 +539,9 @@ ul.clean li::before{content:'◆';position:absolute;right:0;top:14px;width:32px;
   .timer .ctrl{flex-direction:column}
   .timer .ctrl .btn{width:100%}
 }
-.lang-btn:hover{color:var(--accent-gold)!important;background:rgba(212,168,67,.1)!important}
+.lang-btn:hover{color:var(--accent-gold)!important;background:rgba(212,168,67,.15)!important;transform:scale(1.05)}
 .lang-btn.active{color:var(--accent-gold)!important;background:rgba(212,168,67,.2)!important}
+.lang-btn.active:hover{color:var(--accent-gold)!important;background:rgba(212,168,67,.25)!important}
 .lang-btn:focus-visible{outline:2px solid var(--accent-gold);outline-offset:2px}
 </style>
 </head>
