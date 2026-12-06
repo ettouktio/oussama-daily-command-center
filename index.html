@@ -327,6 +327,7 @@ p{color:var(--ink-soft)}
 }
 .hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--accent-gold);flex:none}
 .hero-eyebrow .lat{font-size:.625rem;font-weight:600;letter-spacing:.22em;color:var(--muted);font-family:var(--font-mono)}
+html:not([lang="ar"]) .hero-eyebrow .lat{display:none}
 .hero-date{margin-inline-start:auto;font-family:var(--font-ar);font-size:.75rem;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600}
 .card.hero h2{font-size:clamp(1.5rem,3.2vw,2.15rem);font-weight:800;line-height:1.35;margin-bottom:12px;position:relative;z-index:1}
 .card.hero h2::after{content:'';display:block;width:64px;height:3px;margin-top:14px;border-radius:3px;background:linear-gradient(90deg,var(--accent-gold-bright),transparent)}
@@ -712,7 +713,7 @@ ul.clean li::before{
 <div id="main">
   <div class="content" role="main">
     <!-- DASH -->
-    <section class="view active" data-view="dash" aria-label="???? ?????">
+    <section class="view active" data-view="dash" aria-label="لوحة اليوم">
       <div class="card hero" role="region" aria-label="ملخص اليوم">
         <div class="hero-eyebrow">مركز اليومية <span class="lat">DAILY COMMAND CENTER</span><span class="hero-date" id="todayDate"></span></div>
         <h2 id="greeting">مساء الخير، اسامة.</h2>
@@ -741,7 +742,7 @@ ul.clean li::before{
     </section>
 
     <!-- WORSHIP -->
-    <section class="view" data-view="worship" aria-label="???????? ??????????">
+    <section class="view" data-view="worship" aria-label="العبادات والمعتادات">
       <div class="card"><h3>الصلوات الخمس</h3><p class="sub">علّم كل صلاة أدّيتها. تُحفظ النتيجة اليومية تلقائياً.</p>
         <div class="grid g3" id="prayerGrid"></div>
       </div>
@@ -757,7 +758,7 @@ ul.clean li::before{
     </section>
 
     <!-- TASKS -->
-    <section class="view" data-view="tasks" aria-label="?????? ????????">
+    <section class="view" data-view="tasks" aria-label="المهام والمهمات">
       <div class="card"><h3>أضف مهمة</h3>
         <div class="row">
           <div class="field"><label>المهمة</label><input type="text" id="taskTitle" placeholder="مثال: مراجعة فصل من كتاب…"></div>
@@ -772,7 +773,7 @@ ul.clean li::before{
     </section>
 
     <!-- FOCUS -->
-    <section class="view" data-view="focus" aria-label="????? ????????">
+    <section class="view" data-view="focus" aria-label="الوقت والتركيز">
       <div class="grid g2">
         <div class="card"><h3>مؤقت بومودورو</h3>
           <div class="timer"><div class="mode" id="timerMode">تركيز · 25 دقيقة</div><div class="clock" id="clock">25:00</div>
@@ -824,7 +825,7 @@ ul.clean li::before{
     </section>
 
     <!-- GOALS -->
-    <section class="view" data-view="goals" aria-label="??????? ????????">
+    <section class="view" data-view="goals" aria-label="الأهداف والنتائج">
       <div class="card"><h3>أهداف 90 يوماً</h3><p class="sub">هدف واحد لكل مجال + 3 نتائج قابلة للقياس.</p>
         <div class="grid g3" id="goalGrid"></div>
       </div>
@@ -841,7 +842,7 @@ ul.clean li::before{
     </section>
 
     <!-- REVIEW -->
-    <section class="view" data-view="review" aria-label="???????? ???????">
+    <section class="view" data-view="review" aria-label="المراجعة اليومية">
       <div class="card"><h3>مراجعة اليوم</h3><p class="sub">خمس دقائق مساءً تصنع فرقاً أكبر من ساعات صباحاً.</p>
         <div class="field"><label>ما الذي نجح اليوم؟</label><textarea id="revGood"></textarea></div>
         <div class="field"><label>ما الذي لم ينجح، ولماذا؟</label><textarea id="revBad"></textarea></div>
@@ -862,7 +863,7 @@ ul.clean li::before{
     </section>
 
     <!-- STATS -->
-    <section class="view" data-view="stats" aria-label="?????????? ?????????">
+    <section class="view" data-view="stats" aria-label="الإحصائيات والبيانات">
       <div class="card"><h3>آخر 7 أيام</h3><div class="bars" id="weekBars"></div>
         <div class="tbl-wrap" style="margin-top:14px"><table id="weekTable"></table></div>
       </div>
@@ -882,13 +883,759 @@ ul.clean li::before{
 <script>
 /* ===== ISLAMIC GEOMETRIC COMMAND CENTER LOGIC ===== */
 const KEY="oussama_command_v1";
-const PRAYERS=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
-const HABITS=[["dhikr","أذكار الصباح والمساء"],["sadaqah","صدقة أو عمل خيري"],["exercise","حركة أو رياضة"],["study","دراسة 30 دقيقة"],["early","نوم مبكر"]];
-const WEEKLY=["راجعت أهداف الـ 90 يوماً","حذفت مهمة لا تخدم هدفاً","راجعت جدول الأسبوع القادم","أنجزت مراجعة أسبوعية للقرآن","تواصلت مع أهلي بجد","نظّفت مساحة العمل","اخترت 3 أولويات للأسبوع الجديد"];
+const PRAYERS=[["fajr","prayer.fajr"],["dhuhr","prayer.dhuhr"],["asr","prayer.asr"],["maghrib","prayer.maghrib"],["isha","prayer.isha"]];
+const HABITS=[["dhikr","habit.dhikr"],["sadaqah","habit.sadaqah"],["exercise","habit.exercise"],["study","habit.study"],["early","habit.early"]];
+const WEEKLY_KEYS=["weekly.1","weekly.2","weekly.3","weekly.4","weekly.5","weekly.6","weekly.7"];
+const weeklyItems=()=>WEEKLY_KEYS.map(k=>t(k));
 const DEFAULT_TIMER={focus:25,short:5,long:15,interval:4};
 const clampMin=(v,def,max=240)=>{const n=Number(v);return Number.isFinite(n)&&n>0?Math.min(max,Math.max(1,Math.round(n))):def};
 const sid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ===== i18n ===== */
+const LANGS=["ar","en","fr"];
+let LANG=(localStorage.getItem("lang")||"ar");
+if(!LANGS.includes(LANG))LANG="ar";
+const LOCALE={ar:"ar",en:"en-GB",fr:"fr-FR"};
+const AR={
+"doc.title":"اسامة التكتي — مركز اليومية",
+"brand":"مركز اليومية",
+"brand.aria":"مركز اليومية - الرئيسية",
+"nav.main":"التنقل الرئيسي",
+"nav.dash":"لوحة اليوم",
+"nav.worship":"العبادات",
+"nav.tasks":"المهام",
+"nav.focus":"التركيز",
+"nav.goals":"الأهداف",
+"nav.review":"المراجعة",
+"nav.stats":"الإحصائيات",
+"nav.logPrayer":"سجّل صلاة",
+"lang.choose":"اختيار اللغة",
+"menu.open":"فتح القائمة",
+"drawer.nav":"قائمة التنقل المحمولة",
+"drawer.sections":"أقسام التطبيق",
+"drawer.close":"إغلاق القائمة",
+"drawer.logPrayer":"☪ سجّل صلاة",
+"drawer.worship":"العبادات والمعتادات",
+"drawer.tasks":"المهام والمهمات",
+"drawer.focus":"الوقت والتركيز",
+"drawer.goals":"الأهداف والنتائج",
+"drawer.review":"المراجعة اليومية",
+"drawer.stats":"الإحصائيات والبيانات",
+"drawer.footer":"نظام مبني على: حظر الوقت، بومودورو، مصفوفة أيزنهاور، عادات متسلسلة، ومراجعة أسبوعية.",
+"drawer.signature":"باسم اسامة التكتي · Oussama Ettoukti",
+"btn.export":"تصدير البيانات",
+"btn.import":"استيراد البيانات",
+"btn.exportLong":"↓ تصدير البيانات",
+"btn.importLong":"↑ استيراد البيانات",
+"btn.clearAll":"مسح كل البيانات",
+"btn.delete":"حذف",
+"btn.add":"إضافة",
+"btn.addBlock":"+ إضافة فترة",
+"dash.aria":"لوحة اليوم",
+"dash.hero.aria":"ملخص اليوم",
+"dash.hero.text":"كل يوم يُبنى من أربع ركائز: عبادة، عمل، دراسة، وصحة. هذه اللوحة تجعلها مرئية في مكان واحد.",
+"dash.score":"نتيجة اليوم",
+"dash.ring.aria":"نسبة الإنجاز اليومي",
+"dash.weight":"الوزن: عبادات 40% · عادات 30% · مهام 20% · تركيز 10%",
+"dash.logPrayers":"سجّل صلواتك ←",
+"dash.streaks":"سلاسل الاستمرار",
+"dash.streak.note":"السرّ ليس في يوم مثالي، بل في ألا تكسّر السلسلة يومين متتاليين.",
+"dash.timeline":"خريطة اليوم الزمنية",
+"dash.timeline.sub":"نموذج حظر الوقت المرن — عدّل النصوص حسب يومك.",
+"dash.top":"أهم 3 مهام اليوم",
+"dash.top.empty":"لم تختر مهاماً بعد. افتح «المهام» وعلّم بـ ★ أهم ثلاث مهام.",
+"dash.msg.start":"ابدأ بخطوة صغيرة الآن.",
+"dash.msg.good":"جيد، أكمل ما تبقّى.",
+"dash.msg.best":"يوم متقن — حافظ على هذا الإيقاع.",
+"greet.morning":"صباح الخير، اسامة.",
+"greet.afternoon":"مساء الخير، اسامة.",
+"greet.evening":"مساء الخير، اسامة.",
+"chip.score":"النتيجة {n}%",
+"chip.prayers":"الصلوات {n}/5",
+"chip.tasks":"المهام {n}",
+"chip.focus":"التركيز {n} د",
+"streak.prayers":"صلوات كاملة",
+"streak.quran":"قرآن 5 صفحات",
+"streak.focus":"تركيز 50 دقيقة",
+"streak.review":"مراجعة يومية",
+"streak.day":"يوم متتالي",
+"table.time":"الوقت",
+"table.activity":"النشاط",
+"table.day":"اليوم",
+"table.score":"النتيجة",
+"table.prayers":"صلوات",
+"table.focus":"تركيز",
+"table.tasks":"مهام",
+"prayer.fajr":"الفجر",
+"prayer.dhuhr":"الظهر",
+"prayer.asr":"العصر",
+"prayer.maghrib":"المغرب",
+"prayer.isha":"العشاء",
+"prayer.done":"أُديت",
+"prayer.pending":"لم تُعلَّم بعد",
+"worship.aria":"العبادات والمعتادات",
+"worship.prayers":"الصلوات الخمس",
+"worship.prayers.sub":"علّم كل صلاة أدّيتها. تُحفظ النتيجة اليومية تلقائياً.",
+"worship.habits":"المعتادات اليومية",
+"worship.quran":"عدد صفحات القرآن اليوم",
+"worship.impact":"أثر الاستمرار",
+"worship.note":"العبادات هنا تُتابع كعادات يومية، لا كأرقام تُقارن بها الآخرين.",
+"habit.dhikr":"أذكار الصباح والمساء",
+"habit.sadaqah":"صدقة أو عمل خيري",
+"habit.exercise":"حركة أو رياضة",
+"habit.study":"دراسة 30 دقيقة",
+"habit.early":"نوم مبكر",
+"habit.days":"{n} يوم",
+"habit.days.one":"{n} يوم",
+"worship.stat1":"صلوات مسجّلة في آخر 30 يوماً: <strong>{total}</strong> من {of}",
+"worship.stat2":"أطول سلسلة صلوات كاملة: <strong>{n}</strong> يوماً",
+"worship.stat3":"صفحات قرآن هذا الشهر: <strong>{n}</strong>",
+"tasks.aria":"المهام والمهمات",
+"tasks.add":"أضف مهمة",
+"tasks.title":"المهمة",
+"tasks.title.ph":"مثال: مراجعة فصل من كتاب…",
+"tasks.quad":"التصنيف",
+"tasks.quad1":"عاجلة ومهمة",
+"tasks.quad2":"مهمة غير عاجلة",
+"tasks.quad3":"عاجلة غير مهمة",
+"tasks.quad4":"يمكن تأجيلها",
+"tasks.date":"التاريخ",
+"tasks.matrix":"مصفوفة أيزنهاور",
+"tasks.matrix.sub":"الأولوية للربع الثاني، لأنه يمنع نشوء الربع الأول.",
+"quad.1":"عاجلة ومهمة — افعلها الآن",
+"quad.2":"مهمة غير عاجلة — خطّط لها",
+"quad.3":"عاجلة غير مهمة — فوّضها",
+"quad.4":"غير مهمة — احذفها",
+"task.star":"إضافة نجمة",
+"task.unstar":"إزالة النجمة",
+"focus.aria":"الوقت والتركيز",
+"focus.timer":"مؤقت بومودورو",
+"focus.mode":"تركيز · {n} دقيقة",
+"focus.break.short":"استراحة قصيرة",
+"focus.break.long":"استراحة طويلة",
+"focus.start":"▶ ابدأ",
+"focus.pause":"⏸ إيقاف مؤقت",
+"focus.reset":"↺ إعادة",
+"focus.addManual":"+ سجل وحدة يدوياً",
+"focus.today":"اليوم: {n} دقيقة",
+"focus.settings":"ضبط البومودورو",
+"focus.settings.sub":"عدّل المدد ثم اضغط «حفظ الضبط». كل شيء يُحفظ في هذا المتصفح.",
+"focus.set.focus":"التركيز (دقيقة)",
+"focus.set.short":"استراحة قصيرة (د)",
+"focus.set.long":"استراحة طويلة (د)",
+"focus.set.interval":"بعد كم وحدة",
+"focus.save":"حفظ الضبط",
+"focus.defaults":"استعادة الافتراضي",
+"focus.override":"تعديل الدقائق الحالية",
+"focus.override.ph":"مثال: 15",
+"focus.apply":"تطبيق على المؤقت",
+"focus.sessions":"جلسات اليوم",
+"focus.sessions.sub":"عدّل الدقائق أو الوصف، أو احذف الجلسة. المجموع يُحسب تلقائياً.",
+"focus.minutes":"الدقائق",
+"focus.desc":"الوصف",
+"focus.desc.ph":"مثال: دراسة الفصل الأول",
+"focus.addSession":"إضافة جلسة",
+"focus.clear":"مسح جلسات اليوم",
+"focus.rules":"قواعد التركيز المجربة",
+"focus.rule1":"وحدة واحدة من العمل المتعمق قبل أي مهام اتصال.",
+"focus.rule2":"قاعدة دقيقتين: إن استغرقت المهمة أقل من دقيقتين، أنجزها فوراً.",
+"focus.rule3":"لا تبدّل السياق داخل الـ 25 دقيقة؛ اكتب أي فكرة شاردة في ورقة.",
+"focus.rule4":"بعد 4 وحدات، خذ استراحة أطول 15–20 دقيقة.",
+"focus.rule5":"اجعل الهاتف في غرفة أخرى أثناء الوحدة الأولى.",
+"focus.blocks":"حظر الوقت اليومي",
+"focus.blocks.sub":"عدّل الوقت أو النص مباشرة؛ يُحفظ تلقائياً.",
+"focus.session.desc":"وصف الجلسة",
+"focus.empty":"لا توجد جلسات مسجّلة اليوم.",
+"goals.aria":"الأهداف والنتائج",
+"goals.title":"أهداف 90 يوماً",
+"goals.sub":"هدف واحد لكل مجال + 3 نتائج قابلة للقياس.",
+"goals.add":"أضف هدفاً",
+"goals.area":"المجال",
+"goals.area.religion":"ديني",
+"goals.area.study":"دراسة",
+"goals.area.work":"عمل",
+"goals.area.health":"صحة",
+"goals.area.family":"أسرة",
+"goals.goal":"الهدف",
+"goals.goal.ph":"مثال: إتقان حفظ جزء…",
+"goals.kr1":"النتيجة 1",
+"goals.kr2":"النتيجة 2",
+"goals.kr3":"النتيجة 3",
+"goals.target":"المستهدف",
+"goals.empty":"لا توجد أهداف بعد. أضف هدفك الأول أعلاه.",
+"review.aria":"المراجعة اليومية",
+"review.title":"مراجعة اليوم",
+"review.sub":"خمس دقائق مساءً تصنع فرقاً أكبر من ساعات صباحاً.",
+"review.good":"ما الذي نجح اليوم؟",
+"review.bad":"ما الذي لم ينجح، ولماذا؟",
+"review.next":"أهم 3 لأغدٍ",
+"review.save":"حفظ مراجعة اليوم",
+"review.weekly":"المراجعة الأسبوعية",
+"review.weekly.sub":"لكل أسبوع سجل مستقل لا يُمسح؛ تنقّل بين الأسابيع بالسهمين تحته.",
+"review.prev":"◀ الأسبوع السابق",
+"review.nextWeek":"الأسبوع التالي ▶",
+"review.thisWeek":"العودة لهذا الأسبوع",
+"review.weekly.note":"عند بداية أسبوع جديد تُفتح بياناته تلقائياً، ويبقى الأسبوع السابق محفوظاً هنا وفي ملف التصدير.",
+"stats.aria":"الإحصائيات والبيانات",
+"stats.last7":"آخر 7 أيام",
+"stats.data":"البيانات",
+"stats.data.text":"كل شيء محفوظ في هذا المتصفح فقط. صدّر نسخة احتاطية أسبوعياً. كل أيامك وأسابيعك السابقة محفوظة كاملة، والجدول يعرض آخر 7 أيام فقط.",
+"unit.min":"دقيقة",
+"unit.min.short":"د",
+"session.previous":"جلسة مسجّلة سابقاً",
+"session.manual":"وحدة يدوية",
+"session.default":"جلسة",
+"goal.kr1":"نتيجة 1",
+"goal.kr2":"نتيجة 2",
+"goal.kr3":"نتيجة 3",
+"block.wake":"استيقاظ + أذكار + الفجر",
+"block.study":"دراسة متعمقة (وحدة تركيز)",
+"block.work1":"عمل — أهم مهمة أولاً",
+"block.dhuhr":"الظهر + راحة قصيرة",
+"block.work2":"عمل / مراسلات",
+"block.asr":"العصر + حركة",
+"block.maghrib":"المغرب + قراءة",
+"block.isha":"العشاء + مراجعة اليوم",
+"weekly.1":"راجعت أهداف الـ 90 يوماً",
+"weekly.2":"حذفت مهمة لا تخدم هدفاً",
+"weekly.3":"راجعت جدول الأسبوع القادم",
+"weekly.4":"أنجزت مراجعة أسبوعية للقرآن",
+"weekly.5":"تواصلت مع أهلي بجد",
+"weekly.6":"نظّفت مساحة العمل",
+"weekly.7":"اخترت 3 أولويات للأسبوع الجديد",
+"toast.exported":"تم التصدير",
+"toast.imported":"تم الاستيراد",
+"toast.invalid":"ملف غير صالح",
+"toast.cleared":"مُسحت كل البيانات",
+"toast.confirm.clear":"سيتم مسح كل البيانات نهائياً. هل أنت متأكد؟",
+"toast.break.long":"استراحة طويلة مستحقة!",
+"toast.break.short":"استراحة قصيرة — قم وتمدّد",
+"toast.focus.back":"العودة للتركيز — هيا نبدأ!",
+"toast.start":"بومودورو بدأ — ركز!",
+"toast.paused":"تم إيقاف المؤقت",
+"toast.reset":"أُعيد ضبط المؤقت",
+"toast.added25":"أضيفت 25 دقيقة",
+"toast.saved":"حُفظ الضبط",
+"toast.defaults":"استعيد الافتراضي",
+"toast.override":"ضُبط المؤقت على {n} دقيقة",
+"toast.session.added":"أضيفت الجلسة",
+"toast.session.cleared":"مسحت جلسات اليوم",
+"toast.goal.title":"اكتب عنوان الهدف",
+"toast.goal.added":"أضيف الهدف",
+"toast.review.saved":"حُفظت المراجعة",
+"toast.week.future":"هذا الأسبوع لم يأتِ بعد"
+};
+const EN={
+"doc.title":"Oussama Ettoukti — Daily Command Center",
+"brand":"Daily Command Center",
+"brand.aria":"Daily Command Center - Home",
+"nav.main":"Main navigation",
+"nav.dash":"Today",
+"nav.worship":"Worship",
+"nav.tasks":"Tasks",
+"nav.focus":"Focus",
+"nav.goals":"Goals",
+"nav.review":"Review",
+"nav.stats":"Stats",
+"nav.logPrayer":"Log prayer",
+"lang.choose":"Choose language",
+"menu.open":"Open menu",
+"drawer.nav":"Mobile navigation",
+"drawer.sections":"App sections",
+"drawer.close":"Close menu",
+"drawer.logPrayer":"☪ Log a prayer",
+"drawer.worship":"Worship & habits",
+"drawer.tasks":"Tasks & to-dos",
+"drawer.focus":"Time & focus",
+"drawer.goals":"Goals & results",
+"drawer.review":"Daily review",
+"drawer.stats":"Stats & data",
+"drawer.footer":"A system built on: time blocking, Pomodoro, the Eisenhower matrix, habit streaks, and weekly review.",
+"drawer.signature":"By Oussama Ettoukti",
+"btn.export":"Export data",
+"btn.import":"Import data",
+"btn.exportLong":"↓ Export data",
+"btn.importLong":"↑ Import data",
+"btn.clearAll":"Clear all data",
+"btn.delete":"Delete",
+"btn.add":"Add",
+"btn.addBlock":"+ Add a block",
+"dash.aria":"Today",
+"dash.hero.aria":"Today's summary",
+"dash.hero.text":"Each day is built on four pillars: worship, work, study, and health. This dashboard makes them visible in one place.",
+"dash.score":"Today's score",
+"dash.ring.aria":"Daily completion",
+"dash.weight":"Weight: worship 40% · habits 30% · tasks 20% · focus 10%",
+"dash.logPrayers":"Log your prayers ←",
+"dash.streaks":"Streaks",
+"dash.streak.note":"The secret isn't a perfect day, but never breaking the chain two days in a row.",
+"dash.timeline":"Today's timeline",
+"dash.timeline.sub":"A flexible time-blocking template — edit the text to match your day.",
+"dash.top":"Top 3 tasks today",
+"dash.top.empty":"No tasks chosen yet. Open “Tasks” and star your top three.",
+"dash.msg.start":"Start with one small step now.",
+"dash.msg.good":"Good — finish what's left.",
+"dash.msg.best":"A polished day — keep this rhythm.",
+"greet.morning":"Good morning, Oussama.",
+"greet.afternoon":"Good afternoon, Oussama.",
+"greet.evening":"Good evening, Oussama.",
+"chip.score":"Score {n}%",
+"chip.prayers":"Prayers {n}/5",
+"chip.tasks":"Tasks {n}",
+"chip.focus":"Focus {n} min",
+"streak.prayers":"Full prayers",
+"streak.quran":"Qur'an 5 pages",
+"streak.focus":"50 min focus",
+"streak.review":"Daily review",
+"streak.day":"day streak",
+"table.time":"Time",
+"table.activity":"Activity",
+"table.day":"Day",
+"table.score":"Score",
+"table.prayers":"Prayers",
+"table.focus":"Focus",
+"table.tasks":"Tasks",
+"prayer.fajr":"Fajr",
+"prayer.dhuhr":"Dhuhr",
+"prayer.asr":"Asr",
+"prayer.maghrib":"Maghrib",
+"prayer.isha":"Isha",
+"prayer.done":"Done",
+"prayer.pending":"Not marked yet",
+"worship.aria":"Worship & habits",
+"worship.prayers":"The five prayers",
+"worship.prayers.sub":"Mark each prayer you've performed. Today's result is saved automatically.",
+"worship.habits":"Daily habits",
+"worship.quran":"Qur'an pages today",
+"worship.impact":"The impact of consistency",
+"worship.note":"Worship here is tracked as daily habits, not as numbers to compare with others.",
+"habit.dhikr":"Morning & evening dhikr",
+"habit.sadaqah":"Charity or a good deed",
+"habit.exercise":"Movement or exercise",
+"habit.study":"30 minutes of study",
+"habit.early":"Early sleep",
+"habit.days":"{n} days",
+"habit.days.one":"{n} day",
+"worship.stat1":"Prayers logged in the last 30 days: <strong>{total}</strong> of {of}",
+"worship.stat2":"Longest full-prayer streak: <strong>{n}</strong> days",
+"worship.stat3":"Qur'an pages this month: <strong>{n}</strong>",
+"tasks.aria":"Tasks & to-dos",
+"tasks.add":"Add a task",
+"tasks.title":"Task",
+"tasks.title.ph":"e.g. Review a chapter of a book…",
+"tasks.quad":"Category",
+"tasks.quad1":"Urgent & important",
+"tasks.quad2":"Important, not urgent",
+"tasks.quad3":"Urgent, not important",
+"tasks.quad4":"Can be deferred",
+"tasks.date":"Date",
+"tasks.matrix":"Eisenhower matrix",
+"tasks.matrix.sub":"Prioritize the second quadrant, because it prevents the first from arising.",
+"quad.1":"Urgent & important — do it now",
+"quad.2":"Important, not urgent — plan it",
+"quad.3":"Urgent, not important — delegate it",
+"quad.4":"Not important — delete it",
+"task.star":"Add star",
+"task.unstar":"Remove star",
+"focus.aria":"Time & focus",
+"focus.timer":"Pomodoro timer",
+"focus.mode":"Focus · {n} min",
+"focus.break.short":"Short break",
+"focus.break.long":"Long break",
+"focus.start":"▶ Start",
+"focus.pause":"⏸ Pause",
+"focus.reset":"↺ Reset",
+"focus.addManual":"+ Log a unit manually",
+"focus.today":"Today: {n} min",
+"focus.settings":"Pomodoro settings",
+"focus.settings.sub":"Adjust the durations, then press “Save settings”. Everything is saved in this browser.",
+"focus.set.focus":"Focus (min)",
+"focus.set.short":"Short break (min)",
+"focus.set.long":"Long break (min)",
+"focus.set.interval":"After how many units",
+"focus.save":"Save settings",
+"focus.defaults":"Restore defaults",
+"focus.override":"Adjust current minutes",
+"focus.override.ph":"e.g. 15",
+"focus.apply":"Apply to timer",
+"focus.sessions":"Today's sessions",
+"focus.sessions.sub":"Edit the minutes or description, or delete a session. The total is calculated automatically.",
+"focus.minutes":"Minutes",
+"focus.desc":"Description",
+"focus.desc.ph":"e.g. Study chapter one",
+"focus.addSession":"Add session",
+"focus.clear":"Clear today's sessions",
+"focus.rules":"Proven focus rules",
+"focus.rule1":"One block of deep work before any communication tasks.",
+"focus.rule2":"The two-minute rule: if a task takes less than two minutes, do it immediately.",
+"focus.rule3":"Don't switch context during the 25 minutes; write any stray thought on paper.",
+"focus.rule4":"After 4 units, take a longer 15–20 minute break.",
+"focus.rule5":"Keep your phone in another room during the first unit.",
+"focus.blocks":"Daily time blocking",
+"focus.blocks.sub":"Edit the time or text directly; it's saved automatically.",
+"focus.session.desc":"Session description",
+"focus.empty":"No sessions logged today.",
+"goals.aria":"Goals & results",
+"goals.title":"90-day goals",
+"goals.sub":"One goal per area + 3 measurable results.",
+"goals.add":"Add a goal",
+"goals.area":"Area",
+"goals.area.religion":"Religious",
+"goals.area.study":"Study",
+"goals.area.work":"Work",
+"goals.area.health":"Health",
+"goals.area.family":"Family",
+"goals.goal":"Goal",
+"goals.goal.ph":"e.g. Master memorizing a juz…",
+"goals.kr1":"Result 1",
+"goals.kr2":"Result 2",
+"goals.kr3":"Result 3",
+"goals.target":"Target",
+"goals.empty":"No goals yet. Add your first goal above.",
+"review.aria":"Daily review",
+"review.title":"Today's review",
+"review.sub":"Five minutes in the evening make a bigger difference than hours in the morning.",
+"review.good":"What went well today?",
+"review.bad":"What didn't work, and why?",
+"review.next":"Top 3 for tomorrow",
+"review.save":"Save today's review",
+"review.weekly":"Weekly review",
+"review.weekly.sub":"Each week has its own record that isn't erased; navigate weeks with the arrows below.",
+"review.prev":"◀ Previous week",
+"review.nextWeek":"Next week ▶",
+"review.thisWeek":"Back to this week",
+"review.weekly.note":"When a new week begins, its data opens automatically, and the previous week stays saved here and in the export file.",
+"stats.aria":"Stats & data",
+"stats.last7":"Last 7 days",
+"stats.data":"Data",
+"stats.data.text":"Everything is saved in this browser only. Export a backup weekly. All your past days and weeks are kept in full; the table shows only the last 7 days.",
+"unit.min":"min",
+"unit.min.short":"min",
+"session.previous":"Previously logged session",
+"session.manual":"Manual unit",
+"session.default":"Session",
+"goal.kr1":"Result 1",
+"goal.kr2":"Result 2",
+"goal.kr3":"Result 3",
+"block.wake":"Wake up + dhikr + Fajr",
+"block.study":"Deep study (focus block)",
+"block.work1":"Work — most important task first",
+"block.dhuhr":"Dhuhr + short rest",
+"block.work2":"Work / correspondence",
+"block.asr":"Asr + movement",
+"block.maghrib":"Maghrib + reading",
+"block.isha":"Isha + daily review",
+"weekly.1":"Reviewed the 90-day goals",
+"weekly.2":"Removed a task that doesn't serve a goal",
+"weekly.3":"Reviewed next week's schedule",
+"weekly.4":"Completed a weekly Qur'an review",
+"weekly.5":"Connected with my family seriously",
+"weekly.6":"Cleaned my workspace",
+"weekly.7":"Chose 3 priorities for the new week",
+"toast.exported":"Exported",
+"toast.imported":"Imported",
+"toast.invalid":"Invalid file",
+"toast.cleared":"All data cleared",
+"toast.confirm.clear":"All data will be permanently erased. Are you sure?",
+"toast.break.long":"Long break earned!",
+"toast.break.short":"Short break — stand up and stretch",
+"toast.focus.back":"Back to focus — let's go!",
+"toast.start":"Pomodoro started — focus!",
+"toast.paused":"Timer paused",
+"toast.reset":"Timer reset",
+"toast.added25":"Added 25 minutes",
+"toast.saved":"Settings saved",
+"toast.defaults":"Defaults restored",
+"toast.override":"Timer set to {n} min",
+"toast.session.added":"Session added",
+"toast.session.cleared":"Today's sessions cleared",
+"toast.goal.title":"Enter a goal title",
+"toast.goal.added":"Goal added",
+"toast.review.saved":"Review saved",
+"toast.week.future":"That week hasn't arrived yet"
+};
+const FR={
+"doc.title":"Oussama Ettoukti — Centre de commande quotidien",
+"brand":"Centre de commande",
+"brand.aria":"Centre de commande quotidien - Accueil",
+"nav.main":"Navigation principale",
+"nav.dash":"Aujourd'hui",
+"nav.worship":"Adoration",
+"nav.tasks":"Tâches",
+"nav.focus":"Focus",
+"nav.goals":"Objectifs",
+"nav.review":"Bilan",
+"nav.stats":"Stats",
+"nav.logPrayer":"Noter prière",
+"lang.choose":"Choisir la langue",
+"menu.open":"Ouvrir le menu",
+"drawer.nav":"Navigation mobile",
+"drawer.sections":"Sections de l'application",
+"drawer.close":"Fermer le menu",
+"drawer.logPrayer":"☪ Enregistrer une prière",
+"drawer.worship":"Adoration et habitudes",
+"drawer.tasks":"Tâches et corvées",
+"drawer.focus":"Temps et concentration",
+"drawer.goals":"Objectifs et résultats",
+"drawer.review":"Bilan quotidien",
+"drawer.stats":"Statistiques et données",
+"drawer.footer":"Un système fondé sur : le time blocking, Pomodoro, la matrice d'Eisenhower, les séries d'habitudes et le bilan hebdomadaire.",
+"drawer.signature":"Par Oussama Ettoukti",
+"btn.export":"Exporter les données",
+"btn.import":"Importer les données",
+"btn.exportLong":"↓ Exporter les données",
+"btn.importLong":"↑ Importer les données",
+"btn.clearAll":"Effacer toutes les données",
+"btn.delete":"Supprimer",
+"btn.add":"Ajouter",
+"btn.addBlock":"+ Ajouter un créneau",
+"dash.aria":"Aujourd'hui",
+"dash.hero.aria":"Résumé du jour",
+"dash.hero.text":"Chaque jour repose sur quatre piliers : adoration, travail, études et santé. Ce tableau les rend visibles en un seul endroit.",
+"dash.score":"Score du jour",
+"dash.ring.aria":"Progression du jour",
+"dash.weight":"Pondération : adoration 40 % · habitudes 30 % · tâches 20 % · concentration 10 %",
+"dash.logPrayers":"Enregistrer vos prières ←",
+"dash.streaks":"Séries",
+"dash.streak.note":"Le secret n'est pas une journée parfaite, mais de ne jamais briser la chaîne deux jours de suite.",
+"dash.timeline":"Chronologie du jour",
+"dash.timeline.sub":"Un modèle de time blocking flexible — adaptez le texte à votre journée.",
+"dash.top":"Top 3 des tâches du jour",
+"dash.top.empty":"Aucune tâche choisie. Ouvrez « Tâches » et marquez d'une ★ vos trois principales tâches.",
+"dash.msg.start":"Commencez par un petit pas maintenant.",
+"dash.msg.good":"Bien — terminez ce qui reste.",
+"dash.msg.best":"Une journée accomplie — gardez ce rythme.",
+"greet.morning":"Bonjour, Oussama.",
+"greet.afternoon":"Bon après-midi, Oussama.",
+"greet.evening":"Bonsoir, Oussama.",
+"chip.score":"Score {n} %",
+"chip.prayers":"Prières {n}/5",
+"chip.tasks":"Tâches {n}",
+"chip.focus":"Concentration {n} min",
+"streak.prayers":"Prières complètes",
+"streak.quran":"Coran 5 pages",
+"streak.focus":"50 min de concentration",
+"streak.review":"Bilan quotidien",
+"streak.day":"jours d'affilée",
+"table.time":"Heure",
+"table.activity":"Activité",
+"table.day":"Jour",
+"table.score":"Score",
+"table.prayers":"Prières",
+"table.focus":"Concentration",
+"table.tasks":"Tâches",
+"prayer.fajr":"Fajr",
+"prayer.dhuhr":"Dhuhr",
+"prayer.asr":"Asr",
+"prayer.maghrib":"Maghrib",
+"prayer.isha":"Isha",
+"prayer.done":"Accomplie",
+"prayer.pending":"Pas encore cochée",
+"worship.aria":"Adoration et habitudes",
+"worship.prayers":"Les cinq prières",
+"worship.prayers.sub":"Cochez chaque prière accomplie. Le résultat du jour est enregistré automatiquement.",
+"worship.habits":"Habitudes quotidiennes",
+"worship.quran":"Pages de Coran aujourd'hui",
+"worship.impact":"L'effet de la régularité",
+"worship.note":"L'adoration est ici suivie comme des habitudes quotidiennes, non comme des chiffres à comparer aux autres.",
+"habit.dhikr":"Dhikr du matin et du soir",
+"habit.sadaqah":"Aumône ou bonne action",
+"habit.exercise":"Mouvement ou sport",
+"habit.study":"30 minutes d'étude",
+"habit.early":"Coucher tôt",
+"habit.days":"{n} jours",
+"habit.days.one":"{n} jour",
+"worship.stat1":"Prières enregistrées ces 30 derniers jours : <strong>{total}</strong> sur {of}",
+"worship.stat2":"Plus longue série de prières complètes : <strong>{n}</strong> jours",
+"worship.stat3":"Pages de Coran ce mois-ci : <strong>{n}</strong>",
+"tasks.aria":"Tâches et corvées",
+"tasks.add":"Ajouter une tâche",
+"tasks.title":"Tâche",
+"tasks.title.ph":"Ex. : relire un chapitre d'un livre…",
+"tasks.quad":"Catégorie",
+"tasks.quad1":"Urgent et important",
+"tasks.quad2":"Important, pas urgent",
+"tasks.quad3":"Urgent, pas important",
+"tasks.quad4":"Peut être reportée",
+"tasks.date":"Date",
+"tasks.matrix":"Matrice d'Eisenhower",
+"tasks.matrix.sub":"Priorisez le deuxième quadrant, car il empêche l'apparition du premier.",
+"quad.1":"Urgent et important — faites-le maintenant",
+"quad.2":"Important, pas urgent — planifiez-le",
+"quad.3":"Urgent, pas important — déléguez-le",
+"quad.4":"Pas important — supprimez-le",
+"task.star":"Ajouter une étoile",
+"task.unstar":"Retirer l'étoile",
+"focus.aria":"Temps et concentration",
+"focus.timer":"Minuteur Pomodoro",
+"focus.mode":"Concentration · {n} min",
+"focus.break.short":"Pause courte",
+"focus.break.long":"Pause longue",
+"focus.start":"▶ Démarrer",
+"focus.pause":"⏸ Pause",
+"focus.reset":"↺ Réinitialiser",
+"focus.addManual":"+ Enregistrer une unité manuellement",
+"focus.today":"Aujourd'hui : {n} min",
+"focus.settings":"Réglages Pomodoro",
+"focus.settings.sub":"Ajustez les durées, puis appuyez sur « Enregistrer les réglages ». Tout est enregistré dans ce navigateur.",
+"focus.set.focus":"Concentration (min)",
+"focus.set.short":"Pause courte (min)",
+"focus.set.long":"Pause longue (min)",
+"focus.set.interval":"Après combien d'unités",
+"focus.save":"Enregistrer les réglages",
+"focus.defaults":"Rétablir les valeurs par défaut",
+"focus.override":"Modifier les minutes actuelles",
+"focus.override.ph":"Ex. : 15",
+"focus.apply":"Appliquer au minuteur",
+"focus.sessions":"Sessions du jour",
+"focus.sessions.sub":"Modifiez les minutes ou la description, ou supprimez une session. Le total est calculé automatiquement.",
+"focus.minutes":"Minutes",
+"focus.desc":"Description",
+"focus.desc.ph":"Ex. : étudier le premier chapitre",
+"focus.addSession":"Ajouter une session",
+"focus.clear":"Effacer les sessions du jour",
+"focus.rules":"Règles de concentration éprouvées",
+"focus.rule1":"Un bloc de travail profond avant toute tâche de communication.",
+"focus.rule2":"La règle des deux minutes : si une tâche prend moins de deux minutes, faites-la immédiatement.",
+"focus.rule3":"Ne changez pas de contexte pendant les 25 minutes ; notez toute pensée vagabonde sur papier.",
+"focus.rule4":"Après 4 unités, prenez une pause plus longue de 15 à 20 minutes.",
+"focus.rule5":"Laissez votre téléphone dans une autre pièce pendant la première unité.",
+"focus.blocks":"Time blocking quotidien",
+"focus.blocks.sub":"Modifiez l'heure ou le texte directement ; c'est enregistré automatiquement.",
+"focus.session.desc":"Description de la session",
+"focus.empty":"Aucune session enregistrée aujourd'hui.",
+"goals.aria":"Objectifs et résultats",
+"goals.title":"Objectifs sur 90 jours",
+"goals.sub":"Un objectif par domaine + 3 résultats mesurables.",
+"goals.add":"Ajouter un objectif",
+"goals.area":"Domaine",
+"goals.area.religion":"Religieux",
+"goals.area.study":"Études",
+"goals.area.work":"Travail",
+"goals.area.health":"Santé",
+"goals.area.family":"Famille",
+"goals.goal":"Objectif",
+"goals.goal.ph":"Ex. : maîtriser la mémorisation d'un juz…",
+"goals.kr1":"Résultat 1",
+"goals.kr2":"Résultat 2",
+"goals.kr3":"Résultat 3",
+"goals.target":"Cible",
+"goals.empty":"Aucun objectif pour l'instant. Ajoutez votre premier objectif ci-dessus.",
+"review.aria":"Bilan quotidien",
+"review.title":"Bilan du jour",
+"review.sub":"Cinq minutes le soir font plus de différence que des heures le matin.",
+"review.good":"Qu'est-ce qui a bien marché aujourd'hui ?",
+"review.bad":"Qu'est-ce qui n'a pas marché, et pourquoi ?",
+"review.next":"Top 3 pour demain",
+"review.save":"Enregistrer le bilan du jour",
+"review.weekly":"Bilan hebdomadaire",
+"review.weekly.sub":"Chaque semaine a son propre historique, non effacé ; naviguez avec les flèches ci-dessous.",
+"review.prev":"◀ Semaine précédente",
+"review.nextWeek":"Semaine suivante ▶",
+"review.thisWeek":"Revenir à cette semaine",
+"review.weekly.note":"Au début d'une nouvelle semaine, ses données s'ouvrent automatiquement, et la semaine précédente reste enregistrée ici et dans le fichier d'export.",
+"stats.aria":"Statistiques et données",
+"stats.last7":"7 derniers jours",
+"stats.data":"Données",
+"stats.data.text":"Tout est enregistré uniquement dans ce navigateur. Exportez une sauvegarde chaque semaine. Tous vos jours et semaines passés sont conservés ; le tableau n'affiche que les 7 derniers jours.",
+"unit.min":"min",
+"unit.min.short":"min",
+"session.previous":"Session enregistrée précédemment",
+"session.manual":"Unité manuelle",
+"session.default":"Session",
+"goal.kr1":"Résultat 1",
+"goal.kr2":"Résultat 2",
+"goal.kr3":"Résultat 3",
+"block.wake":"Réveil + dhikr + Fajr",
+"block.study":"Étude approfondie (bloc de concentration)",
+"block.work1":"Travail — la tâche la plus importante d'abord",
+"block.dhuhr":"Dhuhr + courte pause",
+"block.work2":"Travail / correspondance",
+"block.asr":"Asr + mouvement",
+"block.maghrib":"Maghrib + lecture",
+"block.isha":"Isha + bilan du jour",
+"weekly.1":"J'ai revu les objectifs sur 90 jours",
+"weekly.2":"J'ai supprimé une tâche qui ne sert aucun objectif",
+"weekly.3":"J'ai revu le planning de la semaine prochaine",
+"weekly.4":"J'ai fait un bilan hebdomadaire du Coran",
+"weekly.5":"J'ai échangé sérieusement avec ma famille",
+"weekly.6":"J'ai rangé mon espace de travail",
+"weekly.7":"J'ai choisi 3 priorités pour la nouvelle semaine",
+"toast.exported":"Exporté",
+"toast.imported":"Importé",
+"toast.invalid":"Fichier invalide",
+"toast.cleared":"Toutes les données ont été effacées",
+"toast.confirm.clear":"Toutes les données seront définitivement effacées. Êtes-vous sûr ?",
+"toast.break.long":"Pause longue méritée !",
+"toast.break.short":"Pause courte — levez-vous et étirez-vous",
+"toast.focus.back":"Retour à la concentration — c'est parti !",
+"toast.start":"Pomodoro démarré — concentrez-vous !",
+"toast.paused":"Minuteur en pause",
+"toast.reset":"Minuteur réinitialisé",
+"toast.added25":"25 minutes ajoutées",
+"toast.saved":"Réglages enregistrés",
+"toast.defaults":"Valeurs par défaut rétablies",
+"toast.override":"Minuteur réglé sur {n} min",
+"toast.session.added":"Session ajoutée",
+"toast.session.cleared":"Sessions du jour effacées",
+"toast.goal.title":"Saisissez un titre d'objectif",
+"toast.goal.added":"Objectif ajouté",
+"toast.review.saved":"Bilan enregistré",
+"toast.week.future":"Cette semaine n'est pas encore arrivée"
+};
+const I18N={ar:AR,en:EN,fr:FR};
+function t(key,vars){
+  const lang=I18N[LANG]||AR;
+  let s=lang[key];
+  if(s==null)s=AR[key];
+  if(s==null)s=key;
+  if(vars)for(const k in vars)s=s.split("{"+k+"}").join(vars[k]);
+  return s;
+}
+const AR_TO_KEY={};
+for(const k in AR)AR_TO_KEY[AR[k]]=k;
+const DEFAULT_KEYS=["block.wake","block.study","block.work1","block.dhuhr","block.work2","block.asr","block.maghrib","block.isha","session.previous","session.manual","session.default","goal.kr1","goal.kr2","goal.kr3"];
+const DEFAULT_LOOKUP={};
+for(const k of DEFAULT_KEYS)for(const l of LANGS){const v=I18N[l][k];if(v)DEFAULT_LOOKUP[v]=k;}
+function localizeDefault(v){return DEFAULT_LOOKUP[v]?t(DEFAULT_LOOKUP[v]):v;}
+const AREA_KEYS=["religion","study","work","health","family"];
+const AREA_LOOKUP={};
+for(const k of AREA_KEYS)for(const l of LANGS){const v=I18N[l]["goals.area."+k];if(v)AREA_LOOKUP[v]=k;}
+function areaLabel(v){if(AREA_LOOKUP[v])return t("goals.area."+AREA_LOOKUP[v]);if(AR["goals.area."+v])return t("goals.area."+v);return v;}
+function translateStatic(root){
+  root=root||document.body;
+  const skip=/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(node){
+    const p=node.parentElement;
+    if(!p||skip.test(p.tagName))return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  let n;
+  while(n=walker.nextNode()){
+    const raw=n.nodeValue,trimmed=raw.trim();
+    if(!trimmed)continue;
+    const key=n._i18nKey||AR_TO_KEY[trimmed];
+    if(!key)continue;
+    n._i18nKey=key;
+    const val=t(key);
+    if(val!==trimmed)n.nodeValue=raw.replace(trimmed,val);
+  }
+  const attrs=["placeholder","aria-label","title","alt"];
+  root.querySelectorAll("*").forEach(function(el){
+    for(const a of attrs){
+      const cur=el.getAttribute(a);
+      if(!cur)continue;
+      const trimmed=cur.trim();
+      const key=(el._i18nAttr&&el._i18nAttr[a])||AR_TO_KEY[trimmed];
+      if(!key)continue;
+      el._i18nAttr=el._i18nAttr||{};
+      el._i18nAttr[a]=key;
+      const val=t(key);
+      if(val!==cur)el.setAttribute(a,val);
+    }
+  });
+}
 let state;
 try{state=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){state={}}
 function normalizeState(){
@@ -923,7 +1670,7 @@ function sessions(k=today()){const d=day(k);if(!Array.isArray(d.sessions))d.sess
 function focusMin(k=today()){const d=state.days[k];if(!d)return 0;return Array.isArray(d.sessions)?d.sessions.reduce((a,s)=>a+(Number(s.min)>0?Number(s.min):0),0):(+d.focus||0)}
 function syncFocus(k=today()){const d=day(k);d.focus=focusMin(k);return d.focus}
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2400)}
-const TITLES={dash:"لوحة اليوم",worship:"العبادات والمعتادات",tasks:"المهام والمهمات",focus:"الوقت والتركيز",goals:"الأهداف والنتائج",review:"المراجعة اليومية",stats:"الإحصائيات والبيانات"};
+const TITLES={dash:"nav.dash",worship:"nav.worship",tasks:"nav.tasks",focus:"nav.focus",goals:"nav.goals",review:"nav.review",stats:"nav.stats"};
 function go(v){$$(".view").forEach(x=>x.classList.toggle("active",x.dataset.view===v));$$(".nav-item,.drawer-item").forEach(x=>x.classList.toggle("active",x.dataset.go===v));$("#mobileDrawer").classList.remove("open");$("#mobileOverlay").classList.remove("visible");$("#menuToggle").setAttribute("aria-expanded","false");window.scrollTo({top:0,behavior:"smooth"});renderAll()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
 
@@ -941,119 +1688,131 @@ function allPrayers(k){const d=state.days[k];return !!d&&PRAYERS.every(p=>d.pray
 
 function renderDash(){
   const s=score();const h=new Date().getHours();
-  const td=$("#todayDate");if(td)td.textContent=new Intl.DateTimeFormat("ar",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
-  $("#greeting").textContent=(h<12?"صباح الخير":h<17?"مساء الخير":"مساء الخير")+"، اسامة.";
+  const td=$("#todayDate");if(td)td.textContent=new Intl.DateTimeFormat(LOCALE[LANG],{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+  $("#greeting").textContent=t(h<12?"greet.morning":h<17?"greet.afternoon":"greet.evening");
   $("#dashPct").textContent=s+"%";$("#dashRing").style.setProperty("--pct",s);
-  $("#chipScore").textContent="النتيجة "+s+"%";
-  $("#chipPrayer").textContent="الصلوات "+PRAYERS.filter(p=>day().prayers[p[0]]).length+"/5";
-  $("#chipTasks").textContent="المهام "+state.tasks.filter(t=>t.date===today()&&t.done).length;
-  $("#chipFocus").textContent="التركيز "+focusMin()+" د";
-  $("#dashMsg").textContent=s>=85?"يوم متقن — حافظ على هذا الإيقاع.":s>=60?"جيد، أكمل ما تبقّى.":"ابدأ بخطوة صغيرة الآن.";
+  $("#chipScore").textContent=t("chip.score",{n:s});
+  $("#chipPrayer").textContent=t("chip.prayers",{n:PRAYERS.filter(p=>day().prayers[p[0]]).length});
+  $("#chipTasks").textContent=t("chip.tasks",{n:state.tasks.filter(t=>t.date===today()&&t.done).length});
+  $("#chipFocus").textContent=t("chip.focus",{n:focusMin()});
+  $("#dashMsg").textContent=s>=85?t("dash.msg.best"):s>=60?t("dash.msg.good"):t("dash.msg.start");
   const ps=streak(allPrayers),qs=streak(k=>(state.days[k]||{}).quran>=5),fs=streak(k=>focusMin(k)>=50);
-  $("#streakGrid").innerHTML=[["صلوات كاملة",ps],["قرآن 5 صفحات",qs],["تركيز 50 دقيقة",fs],["مراجعة يومية",streak(k=>!!(state.reviews[k]&&state.reviews[k].good))]].map(x=>`<div class="stat"><div class="num">${x[1]}</div><div class="lbl">${x[0]} · يوم متتالي</div></div>`).join("");
-  $("#dashBlocks").innerHTML="<tr><th>الوقت</th><th>النشاط</th></tr>"+state.blocks.map(b=>`<tr><td>${b[0]}</td><td>${b[1]}</td></tr>`).join("");
+  const streakData=[[t("streak.prayers"),ps],[t("streak.quran"),qs],[t("streak.focus"),fs],[t("streak.review"),streak(k=>!!(state.reviews[k]&&state.reviews[k].good))]];
+  $("#streakGrid").innerHTML=streakData.map(x=>`<div class="stat"><div class="num">${x[1]}</div><div class="lbl">${esc(x[0])} · ${esc(t("streak.day"))}</div></div>`).join("");
+  $("#dashBlocks").innerHTML=`<tr><th>${esc(t("table.time"))}</th><th>${esc(t("table.activity"))}</th></tr>`+state.blocks.map(b=>`<tr><td>${esc(b[0])}</td><td>${esc(localizeDefault(b[1]))}</td></tr>`).join("");
   const tops=state.tasks.filter(t=>t.date===today()&&t.top);
-  $("#dashTop").innerHTML=tops.length?tops.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" data-tt="${t.id}" ${t.done?'checked':''}><span class="tt">${esc(t.title)}</span></div>`).join(""):'<p class="muted">لم تختر مهاماً بعد. افتح «المهام» وعلّم بـ ★ أهم ثلاث مهام.</p>';
-  $$("[data-tt]").forEach(c=>c.onchange=()=>{const t=state.tasks.find(x=>x.id==c.dataset.tt);t.done=c.checked;save();renderAll()});
+  $("#dashTop").innerHTML=tops.length?tops.map(task=>`<div class="task ${task.done?'done':''}"><input type="checkbox" data-tt="${task.id}" ${task.done?'checked':''}><span class="tt">${esc(task.title)}</span></div>`).join(""):'<p class="muted">'+esc(t("dash.top.empty"))+'</p>';
+  $$("[data-tt]").forEach(c=>c.onchange=()=>{const task=state.tasks.find(x=>x.id==c.dataset.tt);task.done=c.checked;save();renderAll()});
 }
 function renderWorship(){
   const d=day();
-  $("#prayerGrid").innerHTML=PRAYERS.map(p=>`<div class="prayer ${p[0]} ${d.prayers[p[0]]?'done':''}" data-p="${p[0]}" tabindex="0" role="button" aria-pressed="${d.prayers[p[0]]||false}"><div class="tick">${d.prayers[p[0]]?'✓':'○'}</div><div><div class="nm">${p[1]}</div><div class="tm">${d.prayers[p[0]]?'أُديت':'لم تُعلَّم بعد'}</div></div><div class="time">${p[0]==="fajr"?"04:45":p[0]==="dhuhr"?"12:30":p[0]==="asr"?"15:45":p[0]==="maghrib"?"18:20":"19:45"}</div></div>`).join("");
+  $("#prayerGrid").innerHTML=PRAYERS.map(p=>`<div class="prayer ${p[0]} ${d.prayers[p[0]]?'done':''}" data-p="${p[0]}" tabindex="0" role="button" aria-pressed="${d.prayers[p[0]]||false}"><div class="tick">${d.prayers[p[0]]?'✓':'○'}</div><div><div class="nm">${esc(t(p[1]))}</div><div class="tm">${esc(d.prayers[p[0]]?t("prayer.done"):t("prayer.pending"))}</div></div><div class="time">${p[0]==="fajr"?"04:45":p[0]==="dhuhr"?"12:30":p[0]==="asr"?"15:45":p[0]==="maghrib"?"18:20":"19:45"}</div></div>`).join("");
   $$("[data-p]").forEach(el=>{el.onclick=()=>{const k=el.dataset.p;day().prayers[k]=!day().prayers[k];save();renderAll()};el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}}});
   $("#quranPages").value=d.quran||0;
-  $("#habitList").innerHTML=HABITS.map(h=>`<label class="habit"><input type="checkbox" data-h="${h[0]}" ${d.habits[h[0]]?'checked':''}> <span>${h[1]}</span><span class="st">${streak(k=>(state.days[k]||{}).habits&&state.days[k].habits[h[0]])} يوم</span></label>`).join("");
+  $("#habitList").innerHTML=HABITS.map(h=>{const n=streak(k=>(state.days[k]||{}).habits&&state.days[k].habits[h[0]]);return `<label class="habit"><input type="checkbox" data-h="${h[0]}" ${d.habits[h[0]]?'checked':''}> <span>${esc(t(h[1]))}</span><span class="st">${esc(t(n===1?"habit.days.one":"habit.days",{n}))}</span></label>`}).join("");
   $$("[data-h]").forEach(c=>c.onchange=()=>{day().habits[c.dataset.h]=c.checked;save();renderAll()});
   const days=Object.keys(state.days).sort().slice(-30);
   const total=days.reduce((a,k)=>a+PRAYERS.filter(p=>state.days[k].prayers[p[0]]).length,0);
-  $("#worshipStats").innerHTML=`<li>صلوات مسجّلة في آخر 30 يوماً: <strong>${total}</strong> من ${days.length*5}</li><li>أطول سلسلة صلوات كاملة: <strong>${streak(allPrayers)}</strong> يوماً</li><li>صفحات قرآن هذا الشهر: <strong>${days.reduce((a,k)=>a+(state.days[k].quran||0),0)}</strong></li>`;
+  $("#worshipStats").innerHTML=`<li>${t("worship.stat1",{total,of:days.length*5})}</li><li>${t("worship.stat2",{n:streak(allPrayers)})}</li><li>${t("worship.stat3",{n:days.reduce((a,k)=>a+(state.days[k].quran||0),0)})}</li>`;
 }
 function renderTasks(){
-  const names={1:"عاجلة ومهمة — افعلها الآن",2:"مهمة غير عاجلة — خطّط لها",3:"عاجلة غير مهمة — فوّضها",4:"غير مهمة — احذفها"};
+  const names={1:t("quad.1"),2:t("quad.2"),3:t("quad.3"),4:t("quad.4")};
   const quads={1:[],2:[],3:[],4:[]};
   state.tasks.forEach(t=>{if(quads[t.quad])quads[t.quad].push(t)});
-  $("#matrix").innerHTML=Object.entries(quads).map(([q,tasks])=>`<div class="quad q${q}"><h4>${names[q]} <span class="count">${tasks.length}</span></h4>${tasks.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" data-tid="${t.id}" ${t.done?'checked':''}><span class="tt">${esc(t.title)}</span><button class="star" data-star="${t.id}" aria-label="${t.star?'إزالة النجمة':'إضافة نجمة'}">${t.star?'★':'☆'}</button><button class="del" data-del="${t.id}" aria-label="حذف">✕</button></div>`).join("")||'<p class="muted" style="padding:8px 0">—</p>'}</div>`).join("");
-  $$("[data-tid]").forEach(c=>c.onchange=()=>{const t=state.tasks.find(x=>x.id==c.dataset.tid);t.done=c.checked;save();renderAll()});
-  $$("[data-star]").forEach(b=>b.onclick=()=>{const t=state.tasks.find(x=>x.id==b.dataset.star);t.star=!t.star;save();renderAll()});
+  $("#matrix").innerHTML=Object.entries(quads).map(([q,tasks])=>`<div class="quad q${q}"><h4>${esc(names[q])} <span class="count">${tasks.length}</span></h4>${tasks.map(task=>`<div class="task ${task.done?'done':''}"><input type="checkbox" data-tid="${task.id}" ${task.done?'checked':''}><span class="tt">${esc(task.title)}</span><button class="star" data-star="${task.id}" aria-label="${esc(t(task.star?'task.unstar':'task.star'))}">${task.star?'★':'☆'}</button><button class="del" data-del="${task.id}" aria-label="${esc(t("btn.delete"))}">✕</button></div>`).join("")||'<p class="muted" style="padding:8px 0">—</p>'}</div>`).join("");
+  $$("[data-tid]").forEach(c=>c.onchange=()=>{const task=state.tasks.find(x=>x.id==c.dataset.tid);task.done=c.checked;save();renderAll()});
+  $$("[data-star]").forEach(b=>b.onclick=()=>{const task=state.tasks.find(x=>x.id==b.dataset.star);task.star=!task.star;save();renderAll()});
   $$("[data-del]").forEach(b=>b.onclick=()=>{state.tasks=state.tasks.filter(x=>x.id!=b.dataset.del);save();renderAll()});
   const todayK=today();
   $("#taskDate").value=todayK;
 }
 function renderFocus(){
-  const t=state.timer;
-  $("#setFocus").value=t.focus;$("#setShort").value=t.short;$("#setLong").value=t.long;$("#setInterval").value=t.interval;
-  $("#clock").textContent=String(t.focus).padStart(2,"0")+":00";
-  $("#timerMode").textContent="تركيز · "+t.focus+" دقيقة";
+  const tm=state.timer;
+  $("#setFocus").value=tm.focus;$("#setShort").value=tm.short;$("#setLong").value=tm.long;$("#setInterval").value=tm.interval;
+  $("#clock").textContent=String(tm.focus).padStart(2,"0")+":00";
+  $("#timerMode").textContent=t("focus.mode",{n:tm.focus});
   const todaySessions=sessions();
   const total=todaySessions.reduce((a,s)=>a+Number(s.min),0);
-  $("#focusToday").textContent="اليوم: "+total+" دقيقة";
-  $("#sessionList").innerHTML=todaySessions.length?todaySessions.map((s,i)=>`<div class="sess" style="display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap"><input type="number" data-sid="${s.id}" value="${s.min}" min="1" max="240" style="width:72px;font-size:.9375rem;padding:8px 10px;min-height:44px"><input type="text" data-sid="${s.id}" value="${esc(s.label)}" placeholder="وصف الجلسة" style="flex:1;min-width:160px;font-size:.9375rem;padding:8px 12px;min-height:44px"><button class="btn btn-sm btn-danger" data-sdel="${s.id}" style="min-width:72px">حذف</button></div>`).join(""):'<p class="muted">لا توجد جلسات مسجّلة اليوم.</p>';
+  $("#focusToday").textContent=t("focus.today",{n:total});
+  $("#sessionList").innerHTML=todaySessions.length?todaySessions.map(s=>`<div class="sess" style="display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap"><input type="number" data-sid="${s.id}" value="${s.min}" min="1" max="240" style="width:72px;font-size:.9375rem;padding:8px 10px;min-height:44px"><input type="text" data-sid="${s.id}" value="${esc(localizeDefault(s.label))}" placeholder="${esc(t("focus.session.desc"))}" style="flex:1;min-width:160px;font-size:.9375rem;padding:8px 12px;min-height:44px"><button class="btn btn-sm btn-danger" data-sdel="${s.id}" style="min-width:72px">${esc(t("btn.delete"))}</button></div>`).join(""):'<p class="muted">'+esc(t("focus.empty"))+'</p>';
   $$("[data-sid]").forEach(el=>{el.onchange=()=>{const s=sessions().find(x=>x.id==el.dataset.sid);if(s){if(el.type==="number")s.min=Number(el.value);else s.label=el.value;save();renderFocus()}}});
   $$("[data-sdel]").forEach(b=>b.onclick=()=>{const idx=sessions().findIndex(x=>x.id==b.dataset.sdel);if(idx>=0){sessions().splice(idx,1);save();renderFocus()}});
 }
 let timerId=null,timeLeft=0,isRunning=false,currentMode="focus";
+function timerModeText(){
+  const tm=state.timer;
+  if(currentMode==="long")return t("focus.break.long")+" · "+tm.long+" "+t("unit.min");
+  if(currentMode==="short")return t("focus.break.short")+" · "+tm.short+" "+t("unit.min");
+  return t("focus.mode",{n:tm.focus});
+}
 function timerTick(){
   if(timeLeft>0){timeLeft--;updateClock()}else{timerComplete()}
 }
 function updateClock(){const m=String(Math.floor(timeLeft/60)).padStart(2,"0");const s=String(timeLeft%60).padStart(2,"0");$("#clock").textContent=m+":"+s}
 function timerComplete(){
-  const t=state.timer;
+  const tm=state.timer;
   if(currentMode==="focus"){
-    const done=++state.timer._cycle%t.interval===0;
+    const done=++state.timer._cycle%tm.interval===0;
     currentMode=done?"long":"short";
-    timeLeft=t[currentMode]*60;
-    $("#timerMode").textContent=(done?"استراحة طويلة":"استراحة قصيرة")+" · "+t[currentMode]+" دقيقة";
-    toast(done?"استراحة طويلة مستحقة!":"استراحة قصيرة — قم وتمدّد");
+    timeLeft=tm[currentMode]*60;
+    $("#timerMode").textContent=(done?t("focus.break.long"):t("focus.break.short"))+" · "+tm[currentMode]+" "+t("unit.min");
+    toast(done?t("toast.break.long"):t("toast.break.short"));
   }else{
     currentMode="focus";
-    timeLeft=t.focus*60;
-    $("#timerMode").textContent="تركيز · "+t.focus+" دقيقة";
-    toast("العودة للتركيز — هيا نبدأ!");
+    timeLeft=tm.focus*60;
+    $("#timerMode").textContent=t("focus.mode",{n:tm.focus});
+    toast(t("toast.focus.back"));
   }
   updateClock();
   if(isRunning){clearInterval(timerId);timerId=setInterval(timerTick,1000)}
 }
-$("#tStart").onclick=()=>{if(!isRunning){if(timeLeft===0)timeLeft=state.timer.focus*60;isRunning=true;timerId=setInterval(timerTick,1000);toast("بومودورو بدأ — ركز!")}};
-$("#tPause").onclick=()=>{if(isRunning){clearInterval(timerId);isRunning=false;toast("مؤقت إيقاف")}};
-$("#tReset").onclick=()=>{clearInterval(timerId);isRunning=false;currentMode="focus";timeLeft=state.timer.focus*60;updateClock();$("#timerMode").textContent="تركيز · "+state.timer.focus+" دقيقة";toast("أُعيد ضبط المؤقت")};
-$("#add25").onclick=()=>{const min=25;sessions().push({id:sid(),min,label:"وحدة يدوية"});save();renderFocus();toast("أضيفت 25 دقيقة")};
-$("#setSave").onclick=()=>{state.timer.focus=clampMin($("#setFocus").value,25);state.timer.short=clampMin($("#setShort").value,5,120);state.timer.long=clampMin($("#setLong").value,15,120);state.timer.interval=clampMin($("#setInterval").value,4,12);save();renderFocus();toast("حُفظ الضبط")};
-$("#setDefaults").onclick=()=>{state.timer={...DEFAULT_TIMER};save();renderFocus();toast("استعيد الافتراضي")};
-$("#overrideApply").onclick=()=>{const v=clampMin($("#overrideMin").value,state.timer.focus);timeLeft=v*60;updateClock();toast("ضُبط المؤقت على "+v+" دقيقة")};
-$("#sessAdd").onclick=()=>{const min=Number($("#sessMin").value)||25;const label=$("#sessLabel").value.trim()||"جلسة";sessions().push({id:sid(),min,label});$("#sessLabel").value="";save();renderFocus();toast("أضيفت الجلسة")};
-$("#sessClear").onclick=()=>{day().sessions=[];save();renderFocus();toast("مسحت جلسات اليوم")};
+$("#tStart").onclick=()=>{if(!isRunning){if(timeLeft===0)timeLeft=state.timer.focus*60;isRunning=true;timerId=setInterval(timerTick,1000);toast(t("toast.start"))}};
+$("#tPause").onclick=()=>{if(isRunning){clearInterval(timerId);isRunning=false;toast(t("toast.paused"))}};
+$("#tReset").onclick=()=>{clearInterval(timerId);isRunning=false;currentMode="focus";timeLeft=state.timer.focus*60;updateClock();$("#timerMode").textContent=t("focus.mode",{n:state.timer.focus});toast(t("toast.reset"))};
+$("#add25").onclick=()=>{const min=25;sessions().push({id:sid(),min,label:"وحدة يدوية"});save();renderFocus();toast(t("toast.added25"))};
+$("#setSave").onclick=()=>{state.timer.focus=clampMin($("#setFocus").value,25);state.timer.short=clampMin($("#setShort").value,5,120);state.timer.long=clampMin($("#setLong").value,15,120);state.timer.interval=clampMin($("#setInterval").value,4,12);save();renderFocus();toast(t("toast.saved"))};
+$("#setDefaults").onclick=()=>{state.timer={...DEFAULT_TIMER};save();renderFocus();toast(t("toast.defaults"))};
+$("#overrideApply").onclick=()=>{const v=clampMin($("#overrideMin").value,state.timer.focus);timeLeft=v*60;updateClock();toast(t("toast.override",{n:v}))};
+$("#sessAdd").onclick=()=>{const min=Number($("#sessMin").value)||25;const label=$("#sessLabel").value.trim()||"جلسة";sessions().push({id:sid(),min,label});$("#sessLabel").value="";save();renderFocus();toast(t("toast.session.added"))};
+$("#sessClear").onclick=()=>{day().sessions=[];save();renderFocus();toast(t("toast.session.cleared"))};
 function renderGoals(){
-  $("#goalGrid").innerHTML=state.goals.length?state.goals.map(g=>`<div class="goal"><div class="hd"><span class="area">${g.area}</span><button class="btn btn-sm btn-danger" data-gdel="${g.id}">حذف</button></div><div class="ttl">${esc(g.title)}</div><div class="bars">${g.krs.map((kr,i)=>`<div class="b" style="height:${Math.min(100,kr.current/kr.target*100)}%"><span>${kr.current}/${kr.target}</span></div>`).join("")}</div><div class="kr">${g.krs.map((kr,i)=>`<input type="number" data-krid="${g.id}-${i}" value="${kr.current}" min="0" max="${kr.target}" style="width:60px" aria-label="${kr.title} ${kr.current}/${kr.target}">`).join("")}</div></div>`).join(""):'<p class="muted">لا توجد أهداف بعد. أضف هدفك الأول أعلاه.</p>';
+  $("#goalGrid").innerHTML=state.goals.length?state.goals.map(g=>`<div class="goal"><div class="hd"><span class="area">${esc(areaLabel(g.area))}</span><button class="btn btn-sm btn-danger" data-gdel="${g.id}">${esc(t("btn.delete"))}</button></div><div class="ttl">${esc(g.title)}</div><div class="bars">${g.krs.map((kr,i)=>`<div class="b" style="height:${Math.min(100,kr.current/kr.target*100)}%"><span>${kr.current}/${kr.target}</span></div>`).join("")}</div><div class="kr">${g.krs.map((kr,i)=>`<input type="number" data-krid="${g.id}-${i}" value="${kr.current}" min="0" max="${kr.target}" style="width:60px" aria-label="${esc(localizeDefault(kr.title))} ${kr.current}/${kr.target}">`).join("")}</div></div>`).join(""):'<p class="muted">'+esc(t("goals.empty"))+'</p>';
   $$("[data-gdel]").forEach(b=>b.onclick=()=>{state.goals=state.goals.filter(x=>x.id!=b.dataset.gdel);save();renderAll()});
   $$("[data-krid]").forEach(inp=>{inp.onchange=()=>{const [gid,idx]=inp.dataset.krid.split("-");const g=state.goals.find(x=>x.id==gid);if(g){g.krs[idx].current=Math.max(0,Math.min(g.krs[idx].target,Number(inp.value)||0));save();renderGoals()}}});
 }
-$("#goalAdd").onclick=()=>{const area=$("#goalArea").value;const title=$("#goalTitle").value.trim();if(!title){toast("اكتب عنوان الهدف");return}const krs=[{title:$("#kr1").value.trim()||"نتيجة 1",target:Number($("#kt1").value)||1,current:0},{title:$("#kr2").value.trim()||"نتيجة 2",target:Number($("#kt2").value)||1,current:0},{title:$("#kr3").value.trim()||"نتيجة 3",target:Number($("#kt3").value)||1,current:0}];state.goals.push({id:sid(),area,title,krs});$("#goalTitle").value="";$("#kr1").value="";$("#kr2").value="";$("#kr3").value="";$("#kt1").value=1;$("#kt2").value=1;$("#kt3").value=1;save();renderGoals();toast("أضيف الهدف")};
+$("#goalAdd").onclick=()=>{const area=$("#goalArea").value;const title=$("#goalTitle").value.trim();if(!title){toast(t("toast.goal.title"));return}const krs=[{title:$("#kr1").value.trim()||"نتيجة 1",target:Number($("#kt1").value)||1,current:0},{title:$("#kr2").value.trim()||"نتيجة 2",target:Number($("#kt2").value)||1,current:0},{title:$("#kr3").value.trim()||"نتيجة 3",target:Number($("#kt3").value)||1,current:0}];state.goals.push({id:sid(),area,title,krs});$("#goalTitle").value="";$("#kr1").value="";$("#kr2").value="";$("#kr3").value="";$("#kt1").value=1;$("#kt2").value=1;$("#kt3").value=1;save();renderGoals();toast(t("toast.goal.added"))};
 function renderReview(){
   const k=today();const r=state.reviews[k]||{};
   $("#revGood").value=r.good||"";$("#revBad").value=r.bad||"";$("#revNext").value=r.next||"";
 }
-$("#revSave").onclick=()=>{state.reviews[today()]={good:$("#revGood").value,bad:$("#revBad").value,next:$("#revNext").value,date:today()};save();toast("حُفظت المراجعة")};
-function renderWeekly(){
-  const wk=weekKey();const w=state.weekly[wk]||{};
-  const label=new Date(wk);label.setDate(label.getDate()+3);
-  $("#weekLabel").textContent=new Intl.DateTimeFormat("ar",{day:"numeric",month:"long",year:"numeric"}).format(label)+" - "+new Intl.DateTimeFormat("ar",{day:"numeric",month:"long",year:"numeric"}).format(new Date(label.getTime()+6*86400000));
-  $("#weekly").innerHTML=WEEKLY.map((q,i)=>`<label class="habit" style="border-bottom:none;padding:14px 10px"><input type="checkbox" data-wk="${wk}-${i}" ${w[i]?'checked':''}> <span>${q}</span></label>`).join("");
-  $$("[data-wk]").forEach(c=>c.onchange=()=>{const [wk,idx]=c.dataset.wk.split("-");state.weekly[wk]=state.weekly[wk]||[];state.weekly[wk][idx]=c.checked;save();renderWeekly()});
+$("#revSave").onclick=()=>{state.reviews[today()]={good:$("#revGood").value,bad:$("#revBad").value,next:$("#revNext").value,date:today()};save();toast(t("toast.review.saved"))};
+function formatWeekLabel(startKey){
+  const label=new Date(startKey);label.setDate(label.getDate()+3);
+  const fmt=new Intl.DateTimeFormat(LOCALE[LANG],{day:"numeric",month:"long",year:"numeric"});
+  return fmt.format(label)+" - "+fmt.format(new Date(label.getTime()+6*86400000));
 }
-$("#weekPrev").onclick=()=>{const cur=weekKey();const prev=addDays(cur,-7);const w=state.weekly[prev]||{};const label=new Date(prev);label.setDate(label.getDate()+3);$("#weekLabel").textContent=new Intl.DateTimeFormat("ar",{day:"numeric",month:"long",year:"numeric"}).format(label)+" - "+new Intl.DateTimeFormat("ar",{day:"numeric",month:"long",year:"numeric"}).format(new Date(label.getTime()+6*86400000));$("#weekly").innerHTML=WEEKLY.map((q,i)=>`<label class="habit" style="border-bottom:none;padding:14px 10px"><input type="checkbox" data-wk="${prev}-${i}" ${w[i]?'checked':''}> <span>${q}</span></label>`).join("");$$("[data-wk]").forEach(c=>c.onchange=()=>{const [wk,idx]=c.dataset.wk.split("-");state.weekly[wk]=state.weekly[wk]||[];state.weekly[wk][idx]=c.checked;save();renderWeekly()});};
-$("#weekNext").onclick=()=>{const cur=weekKey();const nxt=addDays(cur,7);if(nxt>today()){toast("هذا الأسبوع لم يأتِ بعد");return}const w=state.weekly[nxt]||{};const label=new Date(nxt);label.setDate(label.getDate()+3);$("#weekLabel").textContent=new Intl.DateTimeFormat("ar",{day:"numeric",month:"long",year:"numeric"}).format(label)+" - "+new Intl.DateTimeFormat("ar",{day:"numeric",month:"long",year:"numeric"}).format(new Date(label.getTime()+6*86400000));$("#weekly").innerHTML=WEEKLY.map((q,i)=>`<label class="habit" style="border-bottom:none;padding:14px 10px"><input type="checkbox" data-wk="${nxt}-${i}" ${w[i]?'checked':''}> <span>${q}</span></label>`).join("");$$("[data-wk]").forEach(c=>c.onchange=()=>{const [wk,idx]=c.dataset.wk.split("-");state.weekly[wk]=state.weekly[wk]||[];state.weekly[wk][idx]=c.checked;save();renderWeekly()});};
+function renderWeekFor(wk){
+  const w=state.weekly[wk]||{};
+  $("#weekLabel").textContent=formatWeekLabel(wk);
+  $("#weekly").innerHTML=weeklyItems().map((q,i)=>`<label class="habit" style="border-bottom:none;padding:14px 10px"><input type="checkbox" data-wk="${wk}-${i}" ${w[i]?'checked':''}> <span>${esc(q)}</span></label>`).join("");
+  $$("[data-wk]").forEach(c=>c.onchange=()=>{const parts=c.dataset.wk.split("-");const idx=parts.pop();const k=parts.join("-");state.weekly[k]=state.weekly[k]||[];state.weekly[k][idx]=c.checked;save();renderWeekFor(k)});
+}
+function renderWeekly(){renderWeekFor(weekKey())}
+$("#weekPrev").onclick=()=>{renderWeekFor(addDays(weekKey(),-7))};
+$("#weekNext").onclick=()=>{const nxt=addDays(weekKey(),7);if(nxt>today()){toast(t("toast.week.future"));return}renderWeekFor(nxt)};
 $("#weekToday").onclick=()=>{renderWeekly()};
 function renderStats(){
   const days=Object.keys(state.days).sort().slice(-7).reverse();
   const maxScore=Math.max(...days.map(d=>score(d)),1);
   $("#weekBars").innerHTML=days.map(d=>`<div class="b" style="height:${score(d)/maxScore*100}%"><span>${score(d)}%</span></div>`).join("");
-  $("#weekTable").innerHTML="<tr><th>اليوم</th><th>النتيجة</th><th>صلوات</th><th>تركيز</th><th>مهام</th></tr>"+days.map(d=>{const sc=score(d);const pr=PRAYERS.filter(p=>state.days[d].prayers[p[0]]).length;const fc=focusMin(d);const tk=state.tasks.filter(t=>t.date===d&&t.done).length;return `<tr><td>${new Intl.DateTimeFormat("ar",{weekday:"short",day:"numeric",month:"short"}).format(parseKey(d))}</td><td>${sc}%</td><td>${pr}/5</td><td>${fc} د</td><td>${tk}</td></tr>`}).join("");
+  $("#weekTable").innerHTML=`<tr><th>${esc(t("table.day"))}</th><th>${esc(t("table.score"))}</th><th>${esc(t("table.prayers"))}</th><th>${esc(t("table.focus"))}</th><th>${esc(t("table.tasks"))}</th></tr>`+days.map(d=>{const sc=score(d);const pr=PRAYERS.filter(p=>state.days[d].prayers[p[0]]).length;const fc=focusMin(d);const tk=state.tasks.filter(x=>x.date===d&&x.done).length;return `<tr><td>${new Intl.DateTimeFormat(LOCALE[LANG],{weekday:"short",day:"numeric",month:"short"}).format(parseKey(d))}</td><td>${sc}%</td><td>${pr}/5</td><td>${fc} ${esc(t("unit.min.short"))}</td><td>${tk}</td></tr>`}).join("");
 }
-$("#btnExport").onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="oussama-command-backup-"+today()+".json";a.click();URL.revokeObjectURL(url);toast("تم التصدير")};
+$("#btnExport").onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="oussama-command-backup-"+today()+".json";a.click();URL.revokeObjectURL(url);toast(t("toast.exported"))};
 $("#btnImport").onclick=()=>$("#fileInput").click();
-$("#fileInput").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{state=JSON.parse(r.result);normalizeState();save();renderAll();toast("تم الاستيراد")}catch{toast("ملف غير صالح")}};r.readAsText(f);e.target.value=""};
-$("#btnReset").onclick=()=>{if(confirm("سيتم مسح كل البيانات نهائياً. هل أنت متأكد؟")){localStorage.removeItem(KEY);state={};normalizeState();renderAll();toast("مُسحت كل البيانات")}};
+$("#fileInput").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{state=JSON.parse(r.result);normalizeState();save();renderAll();toast(t("toast.imported"))}catch{toast(t("toast.invalid"))}};r.readAsText(f);e.target.value=""};
+$("#btnReset").onclick=()=>{if(confirm(t("toast.confirm.clear"))){localStorage.removeItem(KEY);state={};normalizeState();renderAll();toast(t("toast.cleared"))}};
 function renderBlocks(){
-  $("#blockTable").innerHTML="<tr><th>الوقت</th><th>النشاط</th></tr>"+state.blocks.map((b,i)=>`<tr><td><input type="time" data-bi="${i}" value="${b[0]}" style="width:100px;padding:8px 10px;font-size:.9375rem;min-height:44px"></td><td><input type="text" data-bi="${i}" value="${esc(b[1])}" style="width:100%;padding:8px 10px;font-size:.9375rem;min-height:44px"></td></tr>`).join("")+"<tr><td colspan=\"2\"><button class=\"btn btn-sm\" id=\"addBlock\">+ إضافة فترة</button></td></tr>";
+  $("#blockTable").innerHTML=`<tr><th>${esc(t("table.time"))}</th><th>${esc(t("table.activity"))}</th></tr>`+state.blocks.map((b,i)=>`<tr><td><input type="time" data-bi="${i}" value="${b[0]}" style="width:100px;padding:8px 10px;font-size:.9375rem;min-height:44px"></td><td><input type="text" data-bi="${i}" value="${esc(localizeDefault(b[1]))}" style="width:100%;padding:8px 10px;font-size:.9375rem;min-height:44px"></td></tr>`).join("")+`<tr><td colspan="2"><button class="btn btn-sm" id="addBlock">${esc(t("btn.addBlock"))}</button></td></tr>`;
   $$("[data-bi]").forEach(el=>el.onchange=()=>{const i=Number(el.dataset.bi);if(el.type==="time")state.blocks[i][0]=el.value;else state.blocks[i][1]=el.value;save()});
   $("#addBlock").onclick=()=>{state.blocks.push(["",""]);save();renderBlocks()};
 }
@@ -1071,17 +1830,22 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#mobileDrawer").
 var langSwitcher = $("#langSwitcher");
   if (langSwitcher) {
     var langBtns = $$(".lang-btn");
-    var currentLang = localStorage.getItem('lang') || 'ar';
+    var currentLang = LANGS.includes(LANG) ? LANG : 'ar';
     function setLang(lang) {
-      currentLang = lang;
-      localStorage.setItem('lang', lang);
+      currentLang = LANGS.includes(lang) ? lang : 'ar';
+      LANG = currentLang;
+      localStorage.setItem('lang', currentLang);
       langBtns.forEach(function(btn) {
-        var isActive = btn.dataset.lang === lang;
+        var isActive = btn.dataset.lang === currentLang;
         btn.classList.toggle('active', isActive);
         btn.setAttribute('aria-pressed', String(isActive));
       });
-      document.documentElement.lang = lang;
-      document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = (currentLang === 'ar') ? 'rtl' : 'ltr';
+      document.title = t("doc.title");
+      translateStatic(document.body);
+      renderAll();
+      if (isRunning || timeLeft > 0) { updateClock(); $("#timerMode").textContent = timerModeText(); }
     }
     setLang(currentLang);
     langBtns.forEach(function(btn) {
