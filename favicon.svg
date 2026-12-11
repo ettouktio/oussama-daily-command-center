@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <defs>
     <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#f0c85a"/>
-      <stop offset="100%" style="stop-color:#d4a843"/>
+      <stop offset="0%" style="stop-color:#C3BAFF"/>
+      <stop offset="100%" style="stop-color:#8B7DF0"/>
     </linearGradient>
     <linearGradient id="tealGrad" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#1abc9c"/>
-      <stop offset="100%" style="stop-color:#16a085"/>
+      <stop offset="0%" style="stop-color:#7A89C2"/>
+      <stop offset="100%" style="stop-color:#5E6FA8"/>
     </linearGradient>
   </defs>
   <!-- Background circle with geometric pattern -->
@@ -21,5 +21,5 @@
   <!-- Inner accent -->
   <circle cx="50" cy="45" r="8" fill="url(#tealGrad)"/>
   <!-- Small gold dot center -->
-  <circle cx="50" cy="45" r="3" fill="#f0c85a"/>
+  <circle cx="50" cy="45" r="3" fill="#C3BAFF"/>
 </svg>

@@ -4,38 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="مركز اليومية — نظام تشغيل يومي شخصي: العبادات، العمل، الدراسة، الصحة. Oussama Daily Command Center — a personal daily operating system.">
-<meta name="theme-color" content="#0E1116">
+<meta name="theme-color" content="#0F111A">
 <title>مركز اليومية — Oussama Daily Command Center</title>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('dcc_v2')||'null');var th=(s&&s.theme)||'dark';var lg=(s&&s.lang)||'ar';var d=document.documentElement;d.setAttribute('data-theme',th==='light'?'light':'dark');d.lang=(lg==='en'||lg==='fr')?lg:'ar';d.dir=d.lang==='ar'?'rtl':'ltr';}catch(e){}})();</script>
 <style>
 /* ================= DESIGN TOKENS ================= */
 :root{
-  --gold:#E8B84B; --gold-hover:#F3CB63; --gold-active:#D6A83A; --gold-dim:#9A8B54;
-  --gold-text:#161311; --gold-soft:rgba(232,184,75,.14);
+  /* Periwinkle accent system — variable names kept stable for JS/DOM compatibility */
+  --gold:#AFA2FF; --gold-hover:#C3BAFF; --gold-active:#9487E8; --gold-dim:#7A72A8;
+  --gold-text:#171430; --gold-soft:rgba(175,162,255,.13);
+  --accent-2:#7A89C2;      /* Slate Indigo — secondary accent / hover borders */
+  --mist:#E3D7FF;          /* Lavender Mist — soft surfaces / active states  */
+  --gray-cool:#72788D;     /* Cool Slate Gray — muted icons / subtle dividers */
+  --ease:cubic-bezier(0.16,1,0.3,1);
   --font:"Segoe UI",Tahoma,"Helvetica Neue",Arial,"Noto Sans Arabic",system-ui,sans-serif;
   --mono:ui-monospace,"Cascadia Mono","JetBrains Mono",Consolas,monospace;
   --r:14px; --r-sm:9px; --r-lg:20px;
   --maxw:1140px;
 }
 html[data-theme="dark"]{
-  --bg:#0E1116; --bg-2:#12161C; --card:#171D25; --card-2:#1D242E; --card-hover:#212A35;
-  --hover:#202833; --border:#2A333F; --border-strong:#3E4A59;
-  --text:#E9EEF4; --muted:#A9B4C2; --dim:#8592A1;
-  --btn-bg:#232B36; --btn-fg:#E9EEF4; --btn-bg-hover:#2E3846;
-  --danger-bg:#4A1F28; --danger-fg:#FFDCE1; --danger-bg-hover:#5E2833;
-  --gold-soft-strong:rgba(232,184,75,.20);
-  --shadow:0 8px 26px rgba(0,0,0,.40); --shadow-sm:0 2px 8px rgba(0,0,0,.30);
-  --ring-bg:#252E39;
+  --bg:#0F111A; --bg-2:#131627; --card:#161925; --card-2:#1B1F33; --card-hover:#212640;
+  --hover:#1E2338; --border:rgba(114,120,141,.28); --border-strong:#7A89C2;
+  --text:#EBECF8; --muted:#AAAFD0; --dim:#8189AC;
+  --btn-bg:#1E2440; --btn-fg:#EBECF8; --btn-bg-hover:#293158;
+  --danger-bg:#4A1F33; --danger-fg:#FFDCE6; --danger-bg-hover:#5E2840;
+  --gold-soft-strong:rgba(175,162,255,.22);
+  --shadow:0 12px 32px rgba(3,4,12,.55); --shadow-sm:0 2px 10px rgba(3,4,12,.40);
+  --ring-bg:#252A44;
 }
 html[data-theme="light"]{
-  --bg:#F3F5F9; --bg-2:#FFFFFF; --card:#FFFFFF; --card-2:#F7F9FC; --card-hover:#F1F4F9;
-  --hover:#EDF1F7; --border:#DCE3EB; --border-strong:#B9C5D2;
-  --text:#12161C; --muted:#4E5966; --dim:#66717F;
-  --btn-bg:#EDF1F7; --btn-fg:#12161C; --btn-bg-hover:#E0E7F0;
-  --danger-bg:#FDEBEC; --danger-fg:#9B1C2B; --danger-bg-hover:#F8DBDE;
-  --gold-soft-strong:rgba(232,184,75,.30);
-  --shadow:0 8px 26px rgba(20,32,48,.12); --shadow-sm:0 2px 8px rgba(20,32,48,.08);
-  --ring-bg:#E4E9F0;
+  --bg:#F8F7FF; --bg-2:#FFFFFF; --card:#FFFFFF; --card-2:#F3F0FE; --card-hover:#EDE9FD;
+  --hover:#EFECFD; --border:#E0DCF4; --border-strong:#7A89C2;
+  --text:#191B2E; --muted:#5C6280; --dim:#72788D;
+  --btn-bg:#EFECFD; --btn-fg:#191B2E; --btn-bg-hover:#E3D7FF;
+  --danger-bg:#FDECF1; --danger-fg:#9B1C3B; --danger-bg-hover:#F8DBE4;
+  /* light mode deepens the accent one step for AA contrast; #AFA2FF exact = hover state */
+  --gold:#8B7DF0; --gold-hover:#AFA2FF; --gold-active:#7A6BE0; --gold-dim:#9C93C9;
+  --gold-soft:rgba(139,125,240,.13);
+  --gold-soft-strong:rgba(139,125,240,.26);
+  --shadow:0 12px 30px rgba(43,35,94,.12); --shadow-sm:0 2px 10px rgba(43,35,94,.07);
+  --ring-bg:#E4E0F8;
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -61,8 +69,8 @@ input,select,textarea{font-family:inherit;font-size:1rem;color:var(--text)}
 img,svg{max-width:100%}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.skip{position:absolute;inset-inline-start:8px;top:-60px;z-index:400;background:var(--gold);color:var(--gold-text);padding:10px 16px;border-radius:0 0 8px 8px;font-weight:700;transition:top .15s}
-.skip:focus{top:0;text-decoration:none}
+.skip{position:absolute;inset-inline-start:8px;top:-70px;z-index:400;background:var(--gold);color:var(--gold-text);padding:10px 16px;border-radius:0 0 8px 8px;font-weight:700;transition:transform .18s var(--ease)}
+.skip:focus{transform:translateY(70px);text-decoration:none}
 
 /* ================= BUTTONS ================= */
 .btn{
@@ -389,7 +397,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem}
 .quad .q1{border-top:3px solid #E0555F}
 .quad .q2{border-top:3px solid var(--gold)}
 .quad .q3{border-top:3px solid #5B9BD5}
-.quad .q4{border-top:3px solid #8A94A3}
+.quad .q4{border-top:3px solid var(--gray-cool)}
 .empty{color:var(--muted);font-size:.9rem;padding:9px 2px}
 
 /* ================= TIMER ================= */
@@ -411,7 +419,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem}
   height:11px;border-radius:999px;background:var(--ring-bg);overflow:hidden;border:1px solid var(--border);
 }
 .progress .fill{
-  height:100%;background:var(--gold);border-radius:999px;transition:width .4s ease;
+  height:100%;background:var(--gold);border-radius:999px;
 }
 .sess{
   display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:var(--r-sm);
@@ -513,6 +521,76 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem}
 .quote{
   background:var(--card-2);border:1px solid var(--border);border-radius:var(--r-sm);
   padding:11px 13px;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px;
+}
+
+/* ================= MOTION LAYER (GPU-only: transform + opacity) ================= */
+/* Micro-interactions: tactile press feedback — scale only, no layout thrash */
+.fbtn,.iconbtn,.rowbtn,.starbtn,.langgroup button,.seg button{
+  transition:background-color .16s ease,border-color .16s ease,transform .12s var(--ease);
+}
+.fbtn:active,.langgroup button:active,.seg button:active{transform:scale(.97)}
+.iconbtn:active,.rowbtn:active,.starbtn:active{transform:scale(.92)}
+.btn:active{transform:scale(.98)}
+/* Hover lift — colour rules above are untouched; only transform is added */
+.card,.tile,.goal,.quad,.statcard,.prayer,.habit,.task,.sess,.wkrow,.rules li,.chip{
+  transition:transform .18s var(--ease),background-color .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.card:hover,.tile:hover,.goal:hover,.quad:hover,.statcard:hover,
+.prayer:hover,.habit:hover,.task:hover,.sess:hover,.wkrow:hover,.rules li:hover{
+  transform:translateY(-2px);
+}
+.chip:hover,.fbtn:hover{transform:translateY(-1px)}
+/* Focus ring in accent periwinkle (static glow — never animated) */
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:none}
+/* Entrance choreography — fast fade/slide-up stagger, 150–300ms, ease-out-expo family */
+@keyframes riseIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+.view.active{animation:fadeIn .26s var(--ease)}
+.view.active .sec-head{animation:riseIn .24s var(--ease) both}
+.view.active .hero{animation:riseIn .28s var(--ease) .04s both}
+.view.active .card{animation:riseIn .28s var(--ease) backwards}
+.view.active .card:nth-of-type(1){animation-delay:.07s}
+.view.active .card:nth-of-type(2){animation-delay:.10s}
+.view.active .card:nth-of-type(3){animation-delay:.13s}
+.view.active .card:nth-of-type(4){animation-delay:.16s}
+.view.active .card:nth-of-type(5){animation-delay:.19s}
+.view.active .card:nth-of-type(n+6){animation-delay:.22s}
+.view.active .statcard,.view.active .goal{animation:riseIn .28s var(--ease) backwards}
+.view.active .statcard:nth-of-type(2),.view.active .goal:nth-of-type(2){animation-delay:.07s}
+.view.active .statcard:nth-of-type(3),.view.active .goal:nth-of-type(3){animation-delay:.14s}
+.view.active .statcard:nth-of-type(4){animation-delay:.21s}
+/* list containers fade once (items stay static to avoid replay-flicker on data updates) */
+.view.active .prayer-grid,.view.active .hlist,.view.active .tasklist,
+.view.active .nums,.view.active .rules,.view.active .tbl-wrap,.view.active .chips{
+  animation:riseIn .22s var(--ease) .08s both;
+}
+/* modal pops in; backdrop fades (opacity only) */
+.modal{animation:fadeIn .18s ease}
+.modal .box{animation:popIn .24s var(--ease)}
+/* toast keeps transform/opacity motion, smoother curve */
+#toast{transition:opacity .28s var(--ease),transform .28s var(--ease)}
+/* drawer links cascade when the menu opens */
+.drawer.open .navlink{animation:riseIn .24s var(--ease) both}
+.drawer.open .navlink:nth-child(1){animation-delay:.02s}
+.drawer.open .navlink:nth-child(2){animation-delay:.05s}
+.drawer.open .navlink:nth-child(3){animation-delay:.08s}
+.drawer.open .navlink:nth-child(4){animation-delay:.11s}
+.drawer.open .navlink:nth-child(5){animation-delay:.14s}
+.drawer.open .navlink:nth-child(6){animation-delay:.17s}
+.drawer.open .navlink:nth-child(7){animation-delay:.20s}
+/* clock breathes while a session runs — derived from the pause button's enabled
+   state (JS-free): pulse only animates opacity, and only when timer is running */
+@keyframes pulseGlow{0%,100%{opacity:1}50%{opacity:.8}}
+.card:has(#btnStart[disabled]) .clock{animation:pulseGlow 2.4s ease-in-out infinite}
+/* Accessibility: disable all motion cleanly */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important;
+  }
+  .card:hover,.tile:hover,.goal:hover,.quad:hover,.statcard:hover,
+  .prayer:hover,.habit:hover,.task:hover,.sess:hover,.wkrow:hover,.rules li:hover,.chip:hover,.fbtn:hover{transform:none}
 }
 
 /* ================= RESPONSIVE ================= */
@@ -1835,7 +1913,7 @@ function applyDoc(){
   document.title=t('title');
   var sk=document.getElementById('skipLink'); if(sk) sk.textContent=t('skip');
   var dm=document.querySelector('meta[name="theme-color"]');
-  if(dm) dm.setAttribute('content',state.theme==='light'?'#F3F5F9':'#0E1116');
+  if(dm) dm.setAttribute('content',state.theme==='light'?'#F8F7FF':'#0F111A');
 }
 function navLinks(prefix){
   return SECTIONS.map(function(s){
