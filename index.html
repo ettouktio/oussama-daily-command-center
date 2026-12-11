@@ -1424,12 +1424,15 @@ function pad(n){return (n<10?'0':'')+n}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function clamp(n,lo,hi){return Math.max(lo,Math.min(hi,n))}
 function setTheme(theme){
-  var h=document.documentElement;
-  h.setAttribute('data-theme',theme);
-  h.theme=theme;
-  var dm=document.querySelector('meta[name="theme-color"]');
-  if(dm) dm.setAttribute('content',theme==='light'?'#F3F5F9':'#0E1116');
-  localStorage.setItem('dcc_v2',JSON.stringify(Object.assign({},state.theme===undefined?state:{theme},state)));
+  state.theme=(theme==='light')?'light':'dark';
+  save();
+  render();
+}
+function setLang(l){
+  lang=(l==='en'||l==='fr')?l:'ar';
+  state.lang=lang;
+  save();
+  render();
 }
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function isDateKey(k){return typeof k==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k)}
