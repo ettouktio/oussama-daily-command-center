@@ -3,11 +3,11 @@
 > **نظام يومي واحد للعبادات، العادات، المهام، التركيز، والأهداف** — يعمل دون اتصال، ويحفظ بياناتك على جهازك فقط.
 > A single daily operating system for worship, habits, tasks, focus and goals — offline-first, local-only data.
 
-[![Live](https://img.shields.io/badge/%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9-%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-2F7D6D?style=flat-square)](https://ettouktio.github.io/oussama-daily-command-center/)
+[![Live](https://img.shields.io/badge/%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9-%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-E5484D?style=flat-square)](https://ettouktio.github.io/oussama-daily-command-center/)
 [![CI](https://github.com/ettouktio/oussama-daily-command-center/actions/workflows/ci.yml/badge.svg)](https://github.com/ettouktio/oussama-daily-command-center/actions/workflows/ci.yml)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![PWA](https://img.shields.io/badge/PWA-ready-2F7D6D?style=flat-square)
-![License](https://img.shields.io/badge/license-MIT-8A6426?style=flat-square)
+![PWA](https://img.shields.io/badge/PWA-ready-E5484D?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-26262B?style=flat-square)
 
 **[🕌 افتح التطبيق مباشرة](https://ettouktio.github.io/oussama-daily-command-center/)** · **[📦 المستودع](https://github.com/ettouktio/oussama-daily-command-center)**
 

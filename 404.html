@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a1210">
+<meta name="theme-color" content="#0A0A0B">
 <title>الصفحة غير موجودة — مركز اليومية</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,30 +12,30 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0a1210;--card:#121f1a;--line:#22332c;
-    --gold:#d8b46a;--gold-bright:#f2d492;--teal:#46c2a4;
-    --text:#f4f0e6;--muted:#94a29a;--font:'Cairo',system-ui,sans-serif;
+    --bg:#0A0A0B;--card:#121214;--line:rgba(255,255,255,.10);
+    --gold:#E5484D;--gold-bright:#FF7A7E;--teal:#3A1215;
+    --text:#F4F4F5;--muted:#A5A5AD;--font:'Cairo',system-ui,sans-serif;
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   body{
     min-height:100vh;display:grid;place-items:center;padding:24px;
     background:
-      radial-gradient(900px 520px at 12% -12%,rgba(70,194,164,.11),transparent 62%),
-      radial-gradient(760px 440px at 98% -4%,rgba(216,180,106,.09),transparent 58%),
+      radial-gradient(900px 520px at 12% -12%,rgba(229,72,77,.13),transparent 62%),
+      radial-gradient(760px 440px at 98% -4%,rgba(255,122,126,.09),transparent 58%),
       var(--bg);
     color:var(--text);font-family:var(--font);line-height:1.7;
   }
   .card{
     max-width:560px;width:100%;
     background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0) 45%),var(--card);
-    border:1px solid var(--line);border-radius:20px;padding:44px 36px;
-    text-align:center;box-shadow:0 24px 64px -34px rgba(0,0,0,.95);
+    border:1px solid rgba(229,72,77,.22);border-radius:20px;padding:44px 36px;
+    text-align:center;box-shadow:0 24px 64px -34px rgba(0,0,0,.95),0 34px 80px -40px rgba(229,72,77,.5);
   }
   .logo{
     width:64px;height:64px;margin:0 auto 22px;border-radius:16px;
-    background:linear-gradient(140deg,var(--gold),var(--teal));
+    background:linear-gradient(140deg,var(--gold),var(--gold-bright));
     display:grid;place-items:center;position:relative;
-    box-shadow:0 10px 24px -12px rgba(216,180,106,.7);
+    box-shadow:0 10px 24px -12px rgba(229,72,77,.7);
   }
   .logo::after{content:"";position:absolute;inset:3px;border-radius:13px;background:var(--bg)}
   .logo svg{position:relative;z-index:1;width:28px;height:28px;color:var(--gold-bright)}
@@ -44,7 +44,7 @@
   p{color:var(--muted);font-size:1rem;margin-bottom:26px}
   .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none;transition:.2s;font-size:.95rem;border:1px solid transparent}
-  .btn-primary{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#17130a;box-shadow:0 12px 26px -14px rgba(216,180,106,.75)}
+  .btn-primary{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#160708;box-shadow:0 12px 26px -14px rgba(229,72,77,.75)}
   .btn-primary:hover{filter:brightness(1.04);transform:translateY(-1px)}
   .btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
   .btn-ghost:hover{border-color:var(--gold);color:var(--gold-bright)}
