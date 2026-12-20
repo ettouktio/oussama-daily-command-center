@@ -608,20 +608,66 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem}
   .ring-info{min-width:100%}
   .clock{font-size:3.4rem}
 }
+@page{size:A4;margin:11mm}
 @media print{
-  .appbar,.overlay,.drawer,#toast,.modal,.noprint,button,.filters,.timer-controls,.seg{display:none!important}
-  body{background:#fff;color:#000}
-  .view{display:none!important;max-width:none;padding:0}
-  .view.active{display:block!important}
-  .card,.tile,.goal,.quad,.statcard,.hero{
-    background:#fff!important;border:1px solid #bbb!important;box-shadow:none!important;
-    break-inside:avoid;page-break-inside:avoid;
+  /* ---- hide chrome & interactive-only controls ---- */
+  .appbar,.overlay,.drawer,#toast,.modal,.noprint,.skip,.lock-screen,
+  .filters,.timer-controls,.seg,.langgroup,.lock-langs,.editbox,
+  form.card,form.form-grid,button{display:none!important}
+  /* content-bearing buttons must stay visible */
+  button.prayer,button.starbtn{display:inline-flex!important}
+  /* text inputs/selects + their labelled fields vanish; textareas (review) stay */
+  input:not([type=checkbox]),select{display:none!important}
+  .field:has(input),.field:has(select){display:none!important}
+  div[data-saved-box]:has(.time-settings){display:none!important}
+
+  /* ---- print-safe palette: override dark & light tokens ---- */
+  html,body{background:#fff!important;color:#111!important}
+  :root,html[data-theme="dark"],html[data-theme="light"]{
+    --bg:#fff;--bg-2:#fff;--card:#fff;--card-2:#fff;--card-hover:#fff;
+    --hover:#fff;--border:#c9c9c9;--border-strong:#999;
+    --text:#111;--muted:#444;--dim:#666;
+    --btn-bg:#fff;--btn-fg:#111;--btn-bg-hover:#fff;
+    --gold:#b3262b;--gold-text:#111;--gold-soft:transparent;--gold-soft-strong:transparent;
+    --accent-2:#8a3a3d;--mist:#fff;--gray-cool:#666;
+    --danger-bg:#fff;--danger-fg:#8a1418;--danger-bg-hover:#fff;
+    --shadow:none;--shadow-sm:none;--ring-bg:#e2e2e2;
   }
-  .chip,.pill,.badge,.counters .c{background:#fff!important;border:1px solid #999!important}
-  .motto,.note{background:#fff!important;border:1px solid #999!important}
-  a[href]::after{content:""}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}
+  body{font-size:11.5pt;line-height:1.55;orphans:3;widows:3}
+
+  /* ---- proportional layout: fit the page, full width ---- */
+  .view{display:none!important;max-width:none;margin:0;padding:0}
+  .view.active{display:block!important}
   main{padding-bottom:0}
-  .appfoot{border-top:1px solid #999}
+  h1{font-size:17pt;line-height:1.3}
+  h2{font-size:13.5pt}
+  h3{font-size:11.5pt}
+  .sec-head{margin-bottom:8px}
+
+  /* ---- never split or cut a content block ---- */
+  .card,.tile,.goal,.quad,.statcard,.hero,.motto,.note,.prayer-grid,.hlist,
+  .ring-wrap,.tasklist,.quran-box,.nums,.chips,.counters{
+    break-inside:avoid;page-break-inside:avoid;
+    background:#fff!important;border:1px solid #ccc!important;box-shadow:none!important}
+  .greet,.intro{break-inside:avoid;page-break-inside:avoid}
+  h1,h2,h3,.sec-head,.row-between{break-after:avoid;page-break-after:avoid}
+  .tbl{width:100%;font-size:10pt}
+  .tbl thead{display:table-header-group}
+  .tbl tr{break-inside:avoid}
+  .tbl-wrap{overflow:visible!important}
+  img,svg{max-width:100%!important}
+  textarea{overflow:visible!important;white-space:pre-wrap;field-sizing:content}
+
+  /* ---- content buttons print as readable tiles ---- */
+  button.prayer{display:flex!important;background:#fff!important;border:1px solid #ccc!important;color:#111!important;box-shadow:none!important}
+  button.prayer[aria-pressed="true"]{background:#f6f6f6!important;border-color:#888!important}
+  .prayer .tick{background:#b3262b!important;border-color:#b3262b!important;color:#fff!important}
+  .starbtn.on{color:#b3262b!important}
+  .chip,.pill,.badge,.counters .c,.tag{background:#fff!important;border:1px solid #999!important;color:#111!important}
+
+  a{color:#111}
+  .appfoot{border-top:1px solid #ccc;margin-top:14px;padding-top:8px;color:#555}
 }
 /* ================= PASSWORD LOCK (AES-GCM at rest) ================= */
 body.locked{overflow:hidden}
@@ -3098,7 +3144,7 @@ document.addEventListener('click',function(e){
   if(act==='nav'){ e.preventDefault(); go(el.getAttribute('data-to'),{user:true}); return; }
   if(act==='lang'){ setLang(el.getAttribute('data-lang')); return; }
   if(act==='theme'){ setTheme(state.theme==='light'?'dark':'light'); return; }
-  if(act==='print'){ window.print(); return; }
+  if(act==='print'){ printPage(); return; }
   if(act==='lock'){ lockNow(); return; }
   if(act==='log-prayer'){ go('worship',{user:true}); return; }
   if(act==='drawer-open'){ openDrawer(); return; }
@@ -3347,6 +3393,26 @@ function init(){
   setInterval(onTick,250);
   if(pendingMigration) setTimeout(function(){toast(t('migrated'))},700);
 }
+/* ================= PRINT / PDF EXPORT ================= */
+function expandPrintTA(on){
+  var tas=document.querySelectorAll('textarea'),i;
+  for(i=0;i<tas.length;i++){
+    if(on){ tas[i].style.height='auto'; tas[i].style.height=(tas[i].scrollHeight+2)+'px'; }
+    else{ tas[i].style.height=''; }
+  }
+}
+function printPage(){
+  var oldT=document.title;
+  try{ document.title=oldT+' — '+fmtLong(todayKey()); }catch(e){}
+  var restore=function(){ document.title=oldT; try{window.removeEventListener('afterprint',restore)}catch(e){} };
+  try{ window.addEventListener('afterprint',restore); }catch(e){}
+  setTimeout(restore,8000);
+  setTimeout(function(){ window.print(); },60);
+}
+try{
+  window.addEventListener('beforeprint',function(){ expandPrintTA(true); });
+  window.addEventListener('afterprint',function(){ expandPrintTA(false); });
+}catch(e){}
 /* ================= PASSWORD LOCK CONTROLLER ================= */
 var LOCK={mode:'setup',busy:false,backupFile:null,appStarted:false};
 function lockLangBtns(){return document.querySelectorAll('#lockScreen .lock-langs button')}
