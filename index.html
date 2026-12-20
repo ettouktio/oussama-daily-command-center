@@ -622,6 +622,45 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem}
   main{padding-bottom:0}
   .appfoot{border-top:1px solid #999}
 }
+/* ================= PASSWORD LOCK (AES-GCM at rest) ================= */
+body.locked{overflow:hidden}
+body.locked .appbar,body.locked #main,body.locked .drawer,body.locked .overlay,body.locked #toast,body.locked .modal{display:none!important}
+.lock-screen{position:fixed;inset:0;z-index:4000;display:flex;align-items:center;justify-content:center;padding:24px;overflow-y:auto;background:var(--bg)}
+.lock-screen[hidden]{display:none!important}
+.lock-screen::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 520px at 12% -12%,var(--gold-soft),transparent 62%),radial-gradient(760px 440px at 98% -4%,var(--gold-soft),transparent 58%)}
+.lock-card{position:relative;z-index:1;width:100%;max-width:430px;margin:auto;background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:36px 30px 26px;box-shadow:var(--shadow);text-align:center}
+.lock-brand{width:64px;height:64px;margin:0 auto 16px;border-radius:18px;background:linear-gradient(140deg,var(--gold),var(--accent-2));display:grid;place-items:center;box-shadow:0 12px 30px -14px rgba(122,137,194,.6)}
+.lock-brand svg{width:30px;height:30px;stroke:#fff}
+.lock-eyebrow{font-family:var(--mono);font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);margin-bottom:6px}
+.lock-title{font-size:1.3rem;font-weight:800;color:var(--text);line-height:1.45;margin-bottom:14px}
+.lock-langs{display:inline-flex;gap:2px;margin:0 auto 18px;padding:3px;background:var(--card-2);border:1px solid var(--border);border-radius:10px}
+.lock-langs button{padding:6px 11px;border-radius:7px;font-family:var(--mono);font-weight:700;font-size:.625rem;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;transition:background .15s,color .15s}
+.lock-langs button.on{background:var(--gold);color:var(--gold-text)}
+.lock-form{display:flex;flex-direction:column;gap:12px}
+.lock-pw{position:relative}
+.lock-pw input{width:100%;padding:13px 46px;min-height:48px;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-size:1rem;text-align:center;letter-spacing:.05em;transition:border-color .15s,box-shadow .15s}
+.lock-pw input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.lock-pw input::placeholder{color:var(--dim);letter-spacing:0}
+.lock-eye{position:absolute;top:50%;inset-inline-end:6px;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border:0;background:transparent;border-radius:9px;color:var(--dim);cursor:pointer;transition:color .15s,background .15s}
+.lock-eye:hover{color:var(--text);background:var(--card-2)}
+.lock-eye:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.lock-eye svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lock-eye .eye-off{display:none}
+.lock-eye.on .eye-on{display:none}
+.lock-eye.on .eye-off{display:block}
+.lock-btn{width:100%;min-height:48px}
+.lock-err{color:var(--danger-fg);background:var(--danger-bg);border:1px solid var(--danger-bg-hover);border-radius:var(--r-sm);padding:9px 12px;font-size:.875rem;font-weight:600}
+.lock-err[hidden]{display:none}
+.lock-divider{display:flex;align-items:center;gap:12px;margin:20px 0 14px}
+.lock-divider span{flex:1;height:1px;background:var(--border)}
+.lock-divider em{font-style:normal;font-size:.75rem;color:var(--dim);font-weight:700}
+.lock-restore{display:flex;flex-direction:column;gap:10px}
+.lock-restore-hint{font-size:.8125rem;color:var(--muted);line-height:1.7;text-align:start}
+.lock-restore-row{display:flex;align-items:center;gap:10px}
+.lock-restore-row .btn{flex:none}
+.lock-file{font-size:.8125rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.lock-hint{font-size:.75rem;color:var(--dim);line-height:1.8;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);text-align:start}
+@media(max-width:480px){.lock-card{padding:28px 20px 22px}.lock-title{font-size:1.15rem}}
 </style>
 </head>
 <body>
@@ -647,6 +686,46 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem}
   <section id="stats" class="view" role="tabpanel" aria-labelledby="tab-stats" hidden></section>
   <footer class="appfoot" id="foot"></footer>
 </main>
+<div id="lockScreen" class="lock-screen" hidden>
+  <div class="lock-card" role="dialog" aria-modal="true" aria-labelledby="lockTitle" aria-describedby="lockHint">
+    <div class="lock-brand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div>
+    <p class="lock-eyebrow" id="lockSub"></p>
+    <h1 class="lock-title" id="lockTitle"></h1>
+    <div class="lock-langs" role="group" aria-label="Language">
+      <button type="button" data-locklang="ar">AR</button>
+      <button type="button" data-locklang="en">EN</button>
+      <button type="button" data-locklang="fr">FR</button>
+    </div>
+    <form id="lockForm" class="lock-form" novalidate>
+      <label class="sr-only" for="lockPass" id="lockPassLbl"></label>
+      <div class="lock-pw">
+        <input id="lockPass" type="password" autocomplete="current-password" inputmode="text">
+        <button type="button" class="lock-eye" data-eye="lockPass" aria-pressed="false" aria-label=""><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg></button>
+      </div>
+      <div class="lock-pw" id="lockPass2Wrap" hidden>
+        <input id="lockPass2" type="password" autocomplete="new-password" inputmode="text">
+        <button type="button" class="lock-eye" data-eye="lockPass2" aria-pressed="false" aria-label=""><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg></button>
+      </div>
+      <p id="lockErr" class="lock-err" role="alert" hidden></p>
+      <button id="lockBtn" type="submit" class="btn btn-primary lock-btn"></button>
+    </form>
+    <div id="lockRestore" class="lock-restore" hidden>
+      <div class="lock-divider" aria-hidden="true"><span></span><em id="lockOr"></em><span></span></div>
+      <p class="lock-restore-hint" id="lockRestoreHint"></p>
+      <div class="lock-restore-row">
+        <button id="lockChoose" type="button" class="btn btn-sm"></button>
+        <span id="lockFileName" class="lock-file"></span>
+      </div>
+      <div class="lock-pw">
+        <input id="lockBackupPass" type="password" autocomplete="off" inputmode="text">
+        <button type="button" class="lock-eye" data-eye="lockBackupPass" aria-pressed="false" aria-label=""><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg></button>
+      </div>
+      <button id="lockRestoreBtn" type="button" class="btn lock-btn"></button>
+    </div>
+    <input type="file" id="lockFileInput" accept="application/json,.json" hidden>
+    <p id="lockHint" class="lock-hint"></p>
+  </div>
+</div>
 <div id="toast" role="status" aria-live="polite" aria-hidden="true"></div>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTtl"></div>
 <input type="file" id="fileInput" accept="application/json,.json" hidden>
@@ -919,7 +998,34 @@ dayDetailSub:"يوم محفوظ للقراءة فقط — لا يُعدَّل أ
 taskText:"نص المهمة",
 revDaily:"المراجعة اليومية",
 sessionsLbl:"جلسات التركيز",
-migrated:"تمت نقل بيانات نسختك السابقة إلى النسخة 2.0 بنجاح"
+migrated:"تمت نقل بيانات نسختك السابقة إلى النسخة 2.0 بنجاح",
+lock:"قفل",
+lockSub:"مركزك محمي",
+lockTitleSetup:"اضبط كلمة سر لحمايتك",
+lockTitleMigrate:"احمِ بياناتك الحالية",
+lockTitleUnlock:"أدخل كلمة السر",
+lockPh:"كلمة السر (8 أحرف على الأقل)",
+lockPh2:"أعد كتابة كلمة السر",
+lockShow:"إظهار كلمة السر",
+lockHide:"إخفاء كلمة السر",
+lockPhBackup:"كلمة سر ملف النسخة الاحتياطية",
+lockUnlock:"فتح القفل",
+lockSetup:"تفعيل الحماية والمتابعة",
+lockRestore:"استعادة من نسخة احتياطية",
+lockChooseFile:"اختر الملف",
+lockOr:"أو",
+lockHintSetup:"سيتم تشفير بياناتك في هذا المتصفح بكلمة سرك. إن نسيتها لا يمكن استرجاع البيانات — صدّر نسخة احتياطية بشكل دوري.",
+lockHintUnlock:"إن نسيت كلمة السر فلن تتمكن من استرجاع بياناتك.",
+lockRestoreHint:"على جهاز جديد: اختر النسخة المشفّرة المصدّرة من جهازك، ثم أدخل كلمة سرها.",
+lockNeedPass:"اكتب كلمة سر من 8 أحرف على الأقل.",
+lockNeedMatch:"كلمتا السر غير متطابقتين.",
+lockWrong:"كلمة السر غير صحيحة.",
+lockBusy:"جارٍ التشفير…",
+lockRestored:"تمت الاستعادة",
+lockNoFile:"اختر ملف النسخة الاحتياطية أولاً.",
+lockNoCrypto:"متصفحك لا يدعم التشفير — افتح الموقع عبر HTTPS بمتصفح حديث.",
+lockLocked:"تم قفل المركز",
+dataSecure:"نسخك الاحتياطية مشفّرة بكلمة سرك — احتفظ بها ولا تشاركها."
 };
 /* ============ ENGLISH (LTR) ============ */
 STR.en={
@@ -1188,7 +1294,34 @@ dayDetailSub:"A saved day, read-only — it is never edited.",
 taskText:"Task text",
 revDaily:"Daily Review",
 sessionsLbl:"Focus sessions",
-migrated:"Your previous v1 data was migrated successfully"
+migrated:"Your previous v1 data was migrated successfully",
+lock:"Lock",
+lockSub:"Your center is protected",
+lockTitleSetup:"Set a password to protect your data",
+lockTitleMigrate:"Protect your existing data",
+lockTitleUnlock:"Enter your password",
+lockPh:"Password (8+ characters)",
+lockPh2:"Repeat password",
+lockShow:"Show password",
+lockHide:"Hide password",
+lockPhBackup:"Password of the backup file",
+lockUnlock:"Unlock",
+lockSetup:"Enable protection & continue",
+lockRestore:"Restore from backup",
+lockChooseFile:"Choose file",
+lockOr:"or",
+lockHintSetup:"Your data will be encrypted in this browser with your password. If you forget it, the data cannot be recovered — export a backup regularly.",
+lockHintUnlock:"If you forget your password, your data cannot be recovered.",
+lockRestoreHint:"On a new device: choose the encrypted backup exported from your other device, then enter its password.",
+lockNeedPass:"Enter a password with at least 8 characters.",
+lockNeedMatch:"The two passwords do not match.",
+lockWrong:"Wrong password.",
+lockBusy:"Encrypting…",
+lockRestored:"Backup restored",
+lockNoFile:"Choose a backup file first.",
+lockNoCrypto:"Your browser does not support encryption — open the site over HTTPS in a modern browser.",
+lockLocked:"Center locked",
+dataSecure:"Your backups are encrypted with your password — keep them safe and do not share them."
 };
 /* ============ FRENCH (LTR) ============ */
 STR.fr={
@@ -1457,7 +1590,34 @@ dayDetailSub:"Une journée enregistrée, en lecture seule — elle n'est jamais 
 taskText:"Texte de la tâche",
 revDaily:"Revue du jour",
 sessionsLbl:"Sessions de concentration",
-migrated:"Vos données précédentes (v1) ont été migrées avec succès"
+migrated:"Vos données précédentes (v1) ont été migrées avec succès",
+lock:"Verrouiller",
+lockSub:"Votre centre est protégé",
+lockTitleSetup:"Définissez un mot de passe pour protéger vos données",
+lockTitleMigrate:"Protégez vos données existantes",
+lockTitleUnlock:"Entrez votre mot de passe",
+lockPh:"Mot de passe (8 caractères min.)",
+lockPh2:"Répétez le mot de passe",
+lockShow:"Afficher le mot de passe",
+lockHide:"Masquer le mot de passe",
+lockPhBackup:"Mot de passe du fichier de sauvegarde",
+lockUnlock:"Déverrouiller",
+lockSetup:"Activer la protection et continuer",
+lockRestore:"Restaurer une sauvegarde",
+lockChooseFile:"Choisir le fichier",
+lockOr:"ou",
+lockHintSetup:"Vos données seront chiffrées dans ce navigateur avec votre mot de passe. Si vous l'oubliez, elles seront irrécupérables — exportez une sauvegarde régulièrement.",
+lockHintUnlock:"Si vous oubliez votre mot de passe, vos données seront irrécupérables.",
+lockRestoreHint:"Sur un nouvel appareil : choisissez la sauvegarde chiffrée exportée depuis votre autre appareil, puis saisissez son mot de passe.",
+lockNeedPass:"Saisissez un mot de passe d'au moins 8 caractères.",
+lockNeedMatch:"Les deux mots de passe ne correspondent pas.",
+lockWrong:"Mot de passe incorrect.",
+lockBusy:"Chiffrement…",
+lockRestored:"Sauvegarde restaurée",
+lockNoFile:"Choisissez d'abord un fichier de sauvegarde.",
+lockNoCrypto:"Votre navigateur ne prend pas en charge le chiffrement — ouvrez le site en HTTPS avec un navigateur récent.",
+lockLocked:"Centre verrouillé",
+dataSecure:"Vos sauvegardes sont chiffrées avec votre mot de passe — conservez-les en sécurité et ne les partagez pas."
 };
 /* ================= CORE ================= */
 var KEY='dcc_v2', V1KEY='oussama_command_v1', TZ='Africa/Casablanca';
@@ -1523,6 +1683,38 @@ function normTime(v){
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
 function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+
+/* ---------- password protection: AES-GCM-256 at rest, PBKDF2-SHA256 key ---------- */
+var PBKDF2_ITER=310000;
+var CRYPTO_OK=!!(window.crypto&&window.crypto.subtle);
+var UNLOCKED=false;
+var sessKey=null,sessMeta=null;
+var _dirty=false,_saveTimer=null;
+function b64e(b){var a=(b instanceof Uint8Array)?b:new Uint8Array(b),s='',i;for(i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
+function b64d(s){var b=atob(s),a=new Uint8Array(b.length),i;for(i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function deriveKey(password,salt,iter){
+  return crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']).then(function(km){
+    return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:iter||PBKDF2_ITER,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  });
+}
+function encryptEnvelope(obj){
+  var salt=(sessMeta&&sessMeta.salt)?b64d(sessMeta.salt):crypto.getRandomValues(new Uint8Array(16));
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  var payload={v:2,enc:1,alg:'AES-GCM',kdf:'PBKDF2-SHA256',iter:PBKDF2_ITER,salt:b64e(salt),iv:b64e(iv),theme:(state&&state.theme)||'dark',lang:(state&&state.lang)||'ar'};
+  return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},sessKey,new TextEncoder().encode(JSON.stringify(obj))).then(function(ct){
+    payload.ct=b64e(ct);return payload;
+  });
+}
+function decryptEnvelope(env,password){
+  return deriveKey(password,b64d(env.salt),env.iter||PBKDF2_ITER).then(function(key){
+    return crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(env.iv)},key,b64d(env.ct));
+  }).then(function(pt){return JSON.parse(new TextDecoder().decode(pt))});
+}
+function decryptWithKey(env){
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(env.iv)},sessKey,b64d(env.ct)).then(function(pt){return JSON.parse(new TextDecoder().decode(pt))});
+}
+function forgetKey(){sessKey=null;sessMeta=null}
+function readTextFile(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=function(){rej(new Error('read'))};r.readAsText(file)})}
 
 /* ---------- dates ---------- */
 function tzNow(){
@@ -1753,23 +1945,44 @@ function migrateV1(){
   }
   return touched;
 }
-function save(){
-  state.savedAt=Date.now();
-  return lsSet(KEY,JSON.stringify(state));
+function _writeEncrypted(){
+  if(!sessKey)return Promise.resolve(false);
+  _dirty=false;
+  return encryptEnvelope(state).then(function(env){return lsSet(KEY,JSON.stringify(env))}).catch(function(){return false});
 }
+function save(){
+  if(state&&typeof state==='object')state.savedAt=Date.now();
+  _dirty=true;clearTimeout(_saveTimer);_saveTimer=setTimeout(function(){_writeEncrypted()},120);
+  return true;
+}
+function flushSaveNow(){clearTimeout(_saveTimer);return _writeEncrypted()}
+window.addEventListener('pagehide',function(){if(_dirty)_writeEncrypted()});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&_dirty)_writeEncrypted()});
 var pendingMigration=false;
+var BOOT={mode:'setup',env:null};
 (function boot(){
   var raw=lsGet(KEY), parsed=null;
   if(raw){ try{parsed=JSON.parse(raw)}catch(e){parsed=null} }
-  if(parsed&&typeof parsed==='object'){ state=normalize(parsed); }
-  else{
+  var th='dark', lg='ar';
+  if(parsed&&typeof parsed==='object'&&parsed.enc===1&&typeof parsed.ct==='string'){
+    BOOT.mode='unlock'; BOOT.env=parsed;
+    th=(parsed.theme==='light')?'light':'dark';
+    lg=(parsed.lang==='en'||parsed.lang==='fr')?parsed.lang:'ar';
+  }else if(parsed&&typeof parsed==='object'&&(parsed.days||parsed.tasks||parsed.goals||parsed.blocks||parsed.v===2)){
+    BOOT.mode='migrate';
+    state=normalize(parsed);
+    th=(state.theme==='light')?'light':'dark'; lg=state.lang;
+  }else{
+    BOOT.mode='setup';
     state=defaultState();
     pendingMigration=migrateV1();
     state.migratedV1=true;
     normalize(state);
-    lsSet(KEY,JSON.stringify(state));
+    th=(state.theme==='light')?'light':'dark'; lg=state.lang;
   }
-  lang=state.lang;
+  lang=lg;
+  var de=document.documentElement;
+  de.setAttribute('data-theme',th); de.lang=lg; de.dir=(lg==='ar')?'rtl':'ltr';
 })();
 function resetAll(){
   var fresh=defaultState();
@@ -1942,6 +2155,7 @@ function renderChrome(){
         langGroup('bar')+
         '<button class="iconbtn" type="button" data-act="theme" data-fk="bar-theme" aria-label="'+esc(isLight?t('themeDark'):t('themeLight'))+'" title="'+esc(isLight?t('themeDark'):t('themeLight'))+'">'+(isLight?'☾':'☀')+'</button>'+
         '<button class="iconbtn" type="button" data-act="print" data-fk="bar-print" aria-label="'+esc(t('print'))+'" title="'+esc(t('print'))+'">🖨</button>'+
+        '<button class="iconbtn" type="button" data-act="lock" data-fk="bar-lock" aria-label="'+esc(t('lock'))+'" title="'+esc(t('lock'))+'">🔒</button>'+
         '<button class="btn btn-primary" type="button" data-act="log-prayer" data-fk="bar-prayer">'+esc(t('logPrayer'))+'</button>'+
         '<button class="iconbtn hamburger" type="button" id="hamburger" data-act="drawer-open" data-fk="hamburger" aria-label="'+esc(t('menu'))+'" aria-expanded="'+(drawerOpen?'true':'false')+'" aria-controls="drawer">☰</button>'+
       '</div>';
@@ -1955,6 +2169,7 @@ function renderChrome(){
         '<button class="btn btn-block" type="button" data-act="export" data-fk="drw-export">'+esc(t('exportBtn'))+'</button>'+
         '<button class="btn btn-block" type="button" data-act="import" data-fk="drw-import">'+esc(t('importBtn'))+'</button>'+
         '<button class="btn btn-block" type="button" data-act="print" data-fk="drw-print">'+esc(t('print'))+'</button>'+
+        '<button class="btn btn-block" type="button" data-act="lock" data-fk="drw-lock">'+esc(t('lock'))+'</button>'+
         '<div class="row" style="justify-content:center;margin-top:4px">'+langGroup('drw')+
           '<button class="iconbtn" type="button" data-act="theme" data-fk="drw-theme" aria-label="'+esc(isLight?t('themeDark'):t('themeLight'))+'">'+(isLight?'☾':'☀')+'</button>'+
         '</div>'+
@@ -2587,7 +2802,7 @@ function renderStats(){
   });
   html+='</tbody></table></div></div>';
 
-  html+='<div class="card"><h2>'+esc(t('dataTitle'))+'</h2><p class="sub">'+esc(t('dataText'))+'</p>'+
+  html+='<div class="card"><h2>'+esc(t('dataTitle'))+'</h2><p class="sub">'+esc(t('dataText'))+'</p><p class="note">'+esc(t('dataSecure'))+'</p>'+
     '<div class="nums">'+
       '<div class="tile"><div class="num" style="font-size:1.1rem">'+esc(storageInfo())+'</div><div class="lbl">'+esc(t('storageLbl'))+'</div></div>'+
       '<div class="tile"><div class="num" style="font-size:1.1rem">'+esc(lastSavedText())+'</div><div class="lbl">'+esc(t('lastSavedLbl'))+'</div></div>'+
@@ -2697,6 +2912,7 @@ function tickUI(){
   if(pb) pb.disabled=!state.timer.running;
 }
 function onTick(){
+  if(!UNLOCKED) return;
   if(!state.timer.running) return;
   tickUI();
   if(currentRemaining()<=0) finishSession();
@@ -2810,46 +3026,64 @@ function addGoalFromForm(){
   save(); render(); toast(t('goalAdded'));
 }
 function doExport(){
-  try{
-    var payload={app:'oussama-command-center',version:2,exportedAt:new Date().toISOString(),data:state};
-    var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
-    var url=URL.createObjectURL(blob);
-    var a=document.createElement('a');
-    a.href=url; a.download='oussama-command-backup-'+todayKey()+'.json';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(function(){try{URL.revokeObjectURL(url)}catch(e){}},1500);
-    toast(t('exported'));
-  }catch(e){ toast(t('importFail')); }
+  if(!sessKey){ toast(t('importFail')); return; }
+  flushSaveNow().then(function(ok){
+    if(!ok){ toast(t('importFail')); return; }
+    var raw=lsGet(KEY);
+    if(!raw){ toast(t('importFail')); return; }
+    try{
+      var blob=new Blob([raw],{type:'application/json'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');
+      a.href=url; a.download='oussama-command-backup-'+todayKey()+'.enc.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){try{URL.revokeObjectURL(url)}catch(e){}},1500);
+      toast(t('exported'));
+    }catch(e){ toast(t('importFail')); }
+  });
+}
+function applyImportedState(data){
+  var keepLang=(state&&state.lang)||lang, keepTheme=(state&&state.theme)||'dark';
+  var next;
+  try{ next=normalize(data); }catch(e){ next=null; }
+  if(!next){ toast(t('importFail')); return; }
+  state=next;
+  state.lang=keepLang; state.theme=keepTheme; state.migratedV1=true;
+  normalize(state);
+  flushSaveNow().then(function(ok){
+    if(!ok){ toast(t('importFail')); return; }
+    ui.taskFilter='all'; ui.editingTask=null; ui.weekOffset=0;
+    restoreTimer();
+    render(); toast(t('imported'));
+  });
 }
 function handleImportFile(file){
   if(!file) return;
-  var r=new FileReader();
-  r.onload=function(){
-    var data=null;
-    try{
-      var parsed=JSON.parse(String(r.result));
-      if(parsed&&typeof parsed==='object'){
-        data=(parsed.data&&typeof parsed.data==='object')?parsed.data:parsed;
-      }
-    }catch(e){ data=null; }
+  readTextFile(file).then(function(txt){
+    var parsed=null;
+    try{ parsed=JSON.parse(String(txt)); }catch(e){ parsed=null; }
+    if(!parsed||typeof parsed!=='object'){ toast(t('importFail')); return; }
+    if(parsed.enc===1&&typeof parsed.ct==='string'){
+      decryptWithKey(parsed).then(function(st){
+        if(!window.confirm(t('confirmImport'))){ toast(t('importCancelled')); return; }
+        applyImportedState(st);
+      }).catch(function(){
+        var pw=window.prompt(t('lockPhBackup'));
+        if(pw==null){ toast(t('importCancelled')); return; }
+        decryptEnvelope(parsed,pw).then(function(st){
+          if(!window.confirm(t('confirmImport'))){ toast(t('importCancelled')); return; }
+          applyImportedState(st);
+        }).catch(function(){ toast(t('lockWrong')); });
+      });
+      return;
+    }
+    var data=(parsed.data&&typeof parsed.data==='object')?parsed.data:parsed;
     if(!data||typeof data!=='object'||(!data.days&&!data.tasks&&!data.goals&&!data.blocks&&!data.weeks)){
       toast(t('importFail')); return;
     }
     if(!window.confirm(t('confirmImport'))){ toast(t('importCancelled')); return; }
-    var keepLang=state.lang, keepTheme=state.theme;
-    var next;
-    try{ next=normalize(data); }catch(e){ next=null; }
-    if(!next){ toast(t('importFail')); return; }
-    state=next;
-    state.lang=keepLang; state.theme=keepTheme; state.migratedV1=true;
-    normalize(state);
-    if(!save()){ toast(t('importFail')); return; }
-    ui.taskFilter='all'; ui.editingTask=null; ui.weekOffset=0;
-    restoreTimer();
-    render(); toast(t('imported'));
-  };
-  r.onerror=function(){ toast(t('importFail')); };
-  r.readAsText(file);
+    applyImportedState(data);
+  }).catch(function(){ toast(t('importFail')); });
 }
 
 /* ================= EVENTS ================= */
@@ -2864,6 +3098,7 @@ document.addEventListener('click',function(e){
   if(act==='lang'){ setLang(el.getAttribute('data-lang')); return; }
   if(act==='theme'){ setTheme(state.theme==='light'?'dark':'light'); return; }
   if(act==='print'){ window.print(); return; }
+  if(act==='lock'){ lockNow(); return; }
   if(act==='log-prayer'){ go('worship',{user:true}); return; }
   if(act==='drawer-open'){ openDrawer(); return; }
   if(act==='drawer-close'){ closeDrawer(); return; }
@@ -3111,8 +3346,193 @@ function init(){
   setInterval(onTick,250);
   if(pendingMigration) setTimeout(function(){toast(t('migrated'))},700);
 }
-if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
-else init();
+/* ================= PASSWORD LOCK CONTROLLER ================= */
+var LOCK={mode:'setup',busy:false,backupFile:null,appStarted:false};
+function lockLangBtns(){return document.querySelectorAll('#lockScreen .lock-langs button')}
+function lockPaintLangs(){
+  var ll=lockLangBtns(),i,on;
+  for(i=0;i<ll.length;i++){ on=ll[i].getAttribute('data-locklang')===lang; ll[i].classList.toggle('on',on); ll[i].setAttribute('aria-pressed',on?'true':'false'); }
+}
+function lockEyes(){return document.querySelectorAll('#lockScreen .lock-eye')}
+function lockPaintEyes(){
+  var ee=lockEyes(),i,inp;
+  for(i=0;i<ee.length;i++){
+    inp=document.getElementById(ee[i].getAttribute('data-eye'));
+    if(!inp) continue;
+    ee[i].classList.toggle('on',inp.type==='text');
+    ee[i].setAttribute('aria-pressed',inp.type==='text'?'true':'false');
+    ee[i].setAttribute('aria-label',t(inp.type==='text'?'lockHide':'lockShow'));
+  }
+}
+function lockResetEyes(){
+  var ee=lockEyes(),i,inp;
+  for(i=0;i<ee.length;i++){
+    inp=document.getElementById(ee[i].getAttribute('data-eye'));
+    if(inp) inp.type='password';
+  }
+  lockPaintEyes();
+}
+function lockRender(){
+  var root=document.getElementById('lockScreen');
+  if(!root||root.hidden) return;
+  if(!CRYPTO_OK){
+    document.getElementById('lockSub').textContent=t('lockSub');
+    document.getElementById('lockTitle').textContent=t('lockNoCrypto');
+    document.getElementById('lockForm').hidden=true;
+    document.getElementById('lockRestore').hidden=true;
+    document.getElementById('lockHint').hidden=true;
+    lockPaintLangs();
+    return;
+  }
+  var mode=LOCK.mode, isSetup=(mode==='setup'), isMigrate=(mode==='migrate');
+  document.getElementById('lockSub').textContent=t('lockSub');
+  document.getElementById('lockTitle').textContent=t(isSetup?'lockTitleSetup':isMigrate?'lockTitleMigrate':'lockTitleUnlock');
+  var p1=document.getElementById('lockPass'), p2=document.getElementById('lockPass2');
+  p1.placeholder=t('lockPh'); p1.setAttribute('aria-label',t('lockPh'));
+  document.getElementById('lockPassLbl').textContent=t('lockPh');
+  p2.placeholder=t('lockPh2'); p2.setAttribute('aria-label',t('lockPh2'));
+  p2.hidden=!(isSetup||isMigrate);
+  var p2w=document.getElementById('lockPass2Wrap'); if(p2w) p2w.hidden=p2.hidden;
+  lockPaintEyes();
+  document.getElementById('lockBtn').textContent=t(isSetup||isMigrate?'lockSetup':'lockUnlock');
+  document.getElementById('lockHint').textContent=t(isSetup||isMigrate?'lockHintSetup':'lockHintUnlock');
+  document.getElementById('lockOr').textContent=t('lockOr');
+  var rs=document.getElementById('lockRestore'); rs.hidden=!isSetup;
+  if(isSetup){
+    document.getElementById('lockRestoreHint').textContent=t('lockRestoreHint');
+    document.getElementById('lockChoose').textContent=t('lockChooseFile');
+    var bp=document.getElementById('lockBackupPass'); bp.placeholder=t('lockPhBackup'); bp.setAttribute('aria-label',t('lockPhBackup'));
+    document.getElementById('lockRestoreBtn').textContent=t('lockRestore');
+  }
+  lockPaintLangs();
+}
+function showLock(mode){
+  LOCK.mode=mode; LOCK.busy=false;
+  var root=document.getElementById('lockScreen');
+  root.hidden=false;
+  document.body.classList.add('locked');
+  document.getElementById('lockErr').hidden=true;
+  document.getElementById('lockPass').value='';
+  document.getElementById('lockPass2').value='';
+  lockResetEyes();
+  lockRender();
+  setTimeout(function(){ var el=document.getElementById('lockPass'); if(el&&!el.hidden){ try{el.focus()}catch(e){} } },60);
+}
+function startApp(){
+  UNLOCKED=true;
+  var ls=document.getElementById('lockScreen'); if(ls) ls.hidden=true;
+  document.body.classList.remove('locked');
+  if(!LOCK.appStarted){
+    LOCK.appStarted=true;
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+    else init();
+  }else{
+    applyDoc(); restoreTimer(); render();
+  }
+}
+function lockFail(m){
+  var err=document.getElementById('lockErr'); err.textContent=m; err.hidden=false;
+  var el=document.getElementById('lockPass'); try{el.focus();el.select()}catch(e){}
+}
+function lockSubmit(e){
+  if(e&&e.preventDefault) e.preventDefault();
+  if(LOCK.busy) return;
+  document.getElementById('lockErr').hidden=true;
+  var pw=document.getElementById('lockPass').value, pw2=document.getElementById('lockPass2').value;
+  if(pw.length<8){ lockFail(t('lockNeedPass')); return; }
+  if(LOCK.mode!=='unlock'&&pw!==pw2){ lockFail(t('lockNeedMatch')); return; }
+  LOCK.busy=true;
+  var btn=document.getElementById('lockBtn'), old=btn.textContent;
+  btn.textContent=t('lockBusy'); btn.disabled=true;
+  function done(){ LOCK.busy=false; btn.textContent=old; btn.disabled=false; }
+  if(LOCK.mode==='unlock'){
+    var cur=null; try{ cur=JSON.parse(lsGet(KEY)||'null'); }catch(e){ cur=null; }
+    if(!cur||cur.enc!==1||typeof cur.ct!=='string'){ lockFail(t('lockWrong')); done(); return; }
+    decryptEnvelope(cur,pw).then(function(st){
+      state=normalize(st); lang=state.lang;
+      return deriveKey(pw,b64d(cur.salt),cur.iter||PBKDF2_ITER).then(function(k){
+        sessKey=k; sessMeta={salt:cur.salt,iter:cur.iter||PBKDF2_ITER};
+        return flushSaveNow();
+      }).then(function(){ startApp(); done(); });
+    }).catch(function(){ forgetKey(); lockFail(t('lockWrong')); done(); });
+  }else{
+    var salt=crypto.getRandomValues(new Uint8Array(16));
+    deriveKey(pw,salt,PBKDF2_ITER).then(function(k){
+      sessKey=k; sessMeta={salt:b64e(salt),iter:PBKDF2_ITER};
+      return flushSaveNow();
+    }).then(function(){ startApp(); done(); }).catch(function(){ lockFail(t('lockWrong')); done(); });
+  }
+}
+function lockNow(){
+  flushSaveNow().then(function(){
+    forgetKey(); UNLOCKED=false;
+    var bp=document.getElementById('lockBackupPass'); if(bp) bp.value='';
+    var fn=document.getElementById('lockFileName'); if(fn) fn.textContent='';
+    LOCK.backupFile=null;
+    showLock('unlock');
+  });
+}
+function initLockScreen(){
+  var form=document.getElementById('lockForm');
+  if(form) form.onsubmit=lockSubmit;
+  var ee=lockEyes(),ei;
+  for(ei=0;ei<ee.length;ei++){
+    ee[ei].onclick=function(){
+      var inp=document.getElementById(this.getAttribute('data-eye'));
+      if(!inp) return;
+      var show=(inp.type==='password');
+      inp.type=show?'text':'password';
+      lockPaintEyes();
+      try{ inp.focus(); if(inp.setSelectionRange){ var L=inp.value.length; inp.setSelectionRange(L,L); } }catch(e){}
+    };
+  }
+  var choose=document.getElementById('lockChoose');
+  if(choose) choose.onclick=function(){ document.getElementById('lockFileInput').click(); };
+  var finput=document.getElementById('lockFileInput');
+  if(finput) finput.onchange=function(e){
+    var f=e.target.files&&e.target.files[0]; if(!f) return;
+    LOCK.backupFile=f;
+    document.getElementById('lockErr').hidden=true;
+    document.getElementById('lockFileName').textContent=f.name;
+    e.target.value='';
+  };
+  var rbtn=document.getElementById('lockRestoreBtn');
+  if(rbtn) rbtn.onclick=function(){
+    var err=document.getElementById('lockErr'); err.hidden=true;
+    if(!LOCK.backupFile){ err.textContent=t('lockNoFile'); err.hidden=false; return; }
+    var pw=document.getElementById('lockBackupPass').value;
+    if(pw.length<8){ err.textContent=t('lockNeedPass'); err.hidden=false; return; }
+    var btn=this, old=btn.textContent; btn.textContent=t('lockBusy'); btn.disabled=true;
+    var file=LOCK.backupFile;
+    readTextFile(file).then(function(txt){
+      var data=JSON.parse(txt);
+      if(!data||data.enc!==1||typeof data.ct!=='string') throw new Error('bad');
+      return decryptEnvelope(data,pw).then(function(st){
+        state=normalize(st); lang=state.lang;
+        return deriveKey(pw,b64d(data.salt),data.iter||PBKDF2_ITER).then(function(k){
+          sessKey=k; sessMeta={salt:data.salt,iter:data.iter||PBKDF2_ITER};
+          return flushSaveNow();
+        }).then(function(){ LOCK.backupFile=null; startApp(); toast(t('lockRestored')); });
+      });
+    }).catch(function(e2){
+      err.textContent=(e2&&e2.message==='bad')?t('importFail'):t('lockWrong'); err.hidden=false;
+    }).then(function(){ btn.textContent=old; btn.disabled=false; });
+  };
+  var ll=lockLangBtns(),i;
+  for(i=0;i<ll.length;i++){
+    ll[i].onclick=function(){
+      var l=this.getAttribute('data-locklang');
+      lang=(l==='en'||l==='fr')?l:'ar';
+      var de=document.documentElement; de.lang=lang; de.dir=(lang==='ar')?'rtl':'ltr';
+      lockRender();
+    };
+  }
+}
+function bootLockUI(){
+  initLockScreen();
+  showLock(BOOT.mode);
+}
+bootLockUI();
 </script>
 </body>
 </html>

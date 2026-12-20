@@ -1,5 +1,5 @@
 /* Daily Command Center ??? offline-first service worker (network-first for pages). */
-const CACHE = 'oe-daily-v4';
+const CACHE = 'oe-daily-v5';
 const CORE = [
   './',
   './index.html',
