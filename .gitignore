@@ -21,3 +21,6 @@ npm-debug.log*
 node_modules/
 dist/
 .cache/
+
+_print_*.png
+_print_*.pdf
