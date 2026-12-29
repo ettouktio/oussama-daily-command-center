@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="مركز اليومية — نظام تشغيل يومي شخصي: العبادات، العمل، الدراسة، الصحة. Oussama Daily Command Center — a personal daily operating system.">
 <meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>مركز اليومية — Oussama Daily Command Center</title>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('dcc_v2')||'null');var th=(s&&s.theme)||'dark';var lg=(s&&s.lang)||'ar';var d=document.documentElement;d.setAttribute('data-theme',th==='light'?'light':'dark');d.lang=(lg==='en'||lg==='fr')?lg:'ar';d.dir=d.lang==='ar'?'rtl':'ltr';}catch(e){}})();</script>
 <style>
@@ -1098,6 +1099,13 @@ lockNeedPass:"اكتب كلمة سر من 8 أحرف على الأقل.",
 lockNeedMatch:"كلمتا السر غير متطابقتين.",
 lockWrong:"كلمة السر غير صحيحة.",
 lockBusy:"جارٍ التشفير…",
+chpwBtn:"تغيير كلمة السر",
+chpwTitle:"تغيير كلمة السر",
+chpwSub:"أدخل كلمة السر الحالية ثم اكتب الجديدة.",
+chpwOld:"كلمة السر الحالية",
+chpwNew:"كلمة السر الجديدة",
+chpwNew2:"تأكيد كلمة السر الجديدة",
+chpwDone:"تم تغيير كلمة السر بنجاح.",
 lockRestored:"تمت الاستعادة",
 lockNoFile:"اختر ملف النسخة الاحتياطية أولاً.",
 lockNoCrypto:"متصفحك لا يدعم التشفير — افتح الموقع عبر HTTPS بمتصفح حديث.",
@@ -1405,6 +1413,13 @@ lockNeedPass:"Enter a password with at least 8 characters.",
 lockNeedMatch:"The two passwords do not match.",
 lockWrong:"Wrong password.",
 lockBusy:"Encrypting…",
+chpwBtn:"Change password",
+chpwTitle:"Change password",
+chpwSub:"Enter your current password, then the new one.",
+chpwOld:"Current password",
+chpwNew:"New password",
+chpwNew2:"Confirm new password",
+chpwDone:"Password changed successfully.",
 lockRestored:"Backup restored",
 lockNoFile:"Choose a backup file first.",
 lockNoCrypto:"Your browser does not support encryption — open the site over HTTPS in a modern browser.",
@@ -1712,6 +1727,13 @@ lockNeedPass:"Saisissez un mot de passe d'au moins 8 caractères.",
 lockNeedMatch:"Les deux mots de passe ne correspondent pas.",
 lockWrong:"Mot de passe incorrect.",
 lockBusy:"Chiffrement…",
+chpwBtn:"Changer le mot de passe",
+chpwTitle:"Changer le mot de passe",
+chpwSub:"Saisissez votre mot de passe actuel, puis le nouveau.",
+chpwOld:"Mot de passe actuel",
+chpwNew:"Nouveau mot de passe",
+chpwNew2:"Confirmer le nouveau mot de passe",
+chpwDone:"Mot de passe modifié avec succès.",
 lockRestored:"Sauvegarde restaurée",
 lockNoFile:"Choisissez d'abord un fichier de sauvegarde.",
 lockNoCrypto:"Votre navigateur ne prend pas en charge le chiffrement — ouvrez le site en HTTPS avec un navigateur récent.",
@@ -2279,6 +2301,7 @@ function renderChrome(){
         '<button class="btn btn-block" type="button" data-act="import" data-fk="drw-import">'+esc(t('importBtn'))+'</button>'+
         '<button class="btn btn-block" type="button" data-act="print" data-fk="drw-print">'+esc(t('print'))+'</button>'+
         '<button class="btn btn-block" type="button" data-act="lock" data-fk="drw-lock">'+esc(t('lock'))+'</button>'+
+        '<button class="btn btn-block" type="button" data-act="chpw" data-fk="drw-chpw">'+esc(t('chpwBtn'))+'</button>'+
         '<div class="row" style="justify-content:center;margin-top:4px">'+langGroup('drw')+
           '<button class="iconbtn" type="button" data-act="theme" data-fk="drw-theme" aria-label="'+esc(isLight?t('themeDark'):t('themeLight'))+'">'+(isLight?'☾':'☀')+'</button>'+
         '</div>'+
@@ -3032,6 +3055,82 @@ function closeModal(){
   var m=document.getElementById('modal');
   if(m){m.hidden=true;m.innerHTML=''}
 }
+/* ---------------- change password modal ---------------- */
+function openChpw(){
+  var m=document.getElementById('modal'); if(!m) return;
+  var eye=function(id){
+    return '<button type="button" class="lock-eye" data-eye="'+id+'" aria-pressed="false" aria-label="">'+
+      '<svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>'+
+      '<svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg></button>';
+  };
+  var pw=function(id,ac,ph){
+    return '<div class="lock-pw"><input id="'+id+'" type="password" autocomplete="'+ac+'" inputmode="text" placeholder="'+esc(ph)+'" aria-label="'+esc(ph)+'">'+eye(id)+'</div>';
+  };
+  var html='<div class="box">'+
+    '<div class="row-between"><h2 id="modalTtl">'+esc(t('chpwTitle'))+'</h2>'+
+      '<button class="iconbtn" type="button" data-act="modal-close" data-fk="chpwClose" aria-label="'+esc(t('close'))+'">✕</button></div>'+
+    '<p class="sub">'+esc(t('chpwSub'))+'</p>'+
+    pw('chpwOld','current-password',t('chpwOld'))+
+    pw('chpwNew','new-password',t('chpwNew'))+
+    pw('chpwNew2','new-password',t('chpwNew2'))+
+    '<p id="chpwErr" class="lock-err" role="alert" hidden></p>'+
+    '<div class="row mt"><button class="btn btn-primary" type="button" data-act="chpw-save" data-fk="chpwSave">'+esc(t('chpwBtn'))+'</button>'+
+      '<button class="btn" type="button" data-act="modal-close" data-fk="chpwCancel">'+esc(t('close'))+'</button></div>'+
+  '</div>';
+  m.innerHTML=html;
+  m.hidden=false;
+  var ee=m.querySelectorAll('.lock-eye'),i,inp;
+  for(i=0;i<ee.length;i++){
+    inp=document.getElementById(ee[i].getAttribute('data-eye'));
+    if(inp) inp.setAttribute('aria-label',t('lockShow'));
+    ee[i].onclick=function(){
+      var el=document.getElementById(this.getAttribute('data-eye'));
+      if(!el) return;
+      el.type=(el.type==='password')?'text':'password';
+      this.classList.toggle('on',el.type==='text');
+      this.setAttribute('aria-pressed',el.type==='text'?'true':'false');
+      this.setAttribute('aria-label',t(el.type==='text'?'lockHide':'lockShow'));
+      try{el.focus()}catch(e){}
+    };
+  }
+  var inputs=m.querySelectorAll('input');
+  for(i=0;i<inputs.length;i++){
+    inputs[i].onkeydown=function(e){
+      if(e&&e.key==='Enter'){ e.preventDefault(); chpwSave(); }
+    };
+  }
+  var f=document.getElementById('chpwOld');
+  if(f){try{f.focus()}catch(e){}}
+}
+function chpwSave(){
+  var m=document.getElementById('modal'); if(!m) return;
+  var old1=document.getElementById('chpwOld'),n1=document.getElementById('chpwNew'),n2=document.getElementById('chpwNew2'),err=document.getElementById('chpwErr');
+  if(!old1||!n1||!n2) return;
+  var btn=m.querySelector('[data-act="chpw-save"]');
+  function fail(msg){ if(err){err.textContent=msg;err.hidden=false;} if(btn){btn.disabled=false;btn.textContent=t('chpwBtn');} }
+  if(err) err.hidden=true;
+  if(!CRYPTO_OK){ fail(t('lockNoCrypto')); return; }
+  var op=old1.value,np=n1.value,np2=n2.value;
+  if(np.length<8){ fail(t('lockNeedPass')); return; }
+  if(np!==np2){ fail(t('lockNeedMatch')); return; }
+  var cur=null; try{ cur=JSON.parse(lsGet(KEY)||'null'); }catch(e){ cur=null; }
+  if(!cur||cur.enc!==1||typeof cur.ct!=='string'){ fail(t('lockWrong')); return; }
+  if(btn){btn.disabled=true;btn.textContent=t('lockBusy');}
+  decryptEnvelope(cur,op).then(function(){
+    var salt=crypto.getRandomValues(new Uint8Array(16));
+    var iv=crypto.getRandomValues(new Uint8Array(12));
+    return deriveKey(np,salt,PBKDF2_ITER).then(function(k){
+      return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(JSON.stringify(state))).then(function(ct){
+        var env={v:2,enc:1,alg:'AES-GCM',kdf:'PBKDF2-SHA256',iter:PBKDF2_ITER,salt:b64e(salt),iv:b64e(iv),theme:(state&&state.theme)||'dark',lang:(state&&state.lang)||'ar',ct:b64e(ct)};
+        if(!lsSet(KEY,JSON.stringify(env))) throw new Error('store');
+        sessKey=k; sessMeta={salt:env.salt,iter:PBKDF2_ITER};
+        _dirty=false; clearTimeout(_saveTimer);
+      });
+    });
+  }).then(function(){
+    closeModal(); toast(t('chpwDone'));
+  }).catch(function(){ fail(t('lockWrong')); });
+}
 /* ================= TIMER ================= */
 function modeSeconds(mode){
   var p=state.settings.pomo;
@@ -3266,6 +3365,8 @@ document.addEventListener('click',function(e){
     return;
   }
   if(act==='lock'){ lockNow(); return; }
+  if(act==='chpw'){ openChpw(); return; }
+  if(act==='chpw-save'){ chpwSave(); return; }
   if(act==='log-prayer'){ go('worship',{user:true}); return; }
   if(act==='drawer-open'){ openDrawer(); return; }
   if(act==='drawer-close'){ closeDrawer(); return; }
