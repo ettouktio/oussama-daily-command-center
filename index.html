@@ -1108,6 +1108,7 @@ lockRestoreHint:"على جهاز جديد: اختر النسخة المشفّر�
 lockNeedPass:"اكتب كلمة سر من 8 أحرف على الأقل.",
 lockNeedMatch:"كلمتا السر غير متطابقتين.",
 lockWrong:"كلمة السر غير صحيحة.",
+    storeFail:"تعذّر حفظ البيانات — التخزين محجوب أو ممتلئ. اسمح بحفظ بيانات الموقع ثم أعد المحاولة.",
 lockBusy:"جارٍ التشفير…",
 chpwBtn:"تغيير كلمة السر",
 chpwTitle:"تغيير كلمة السر",
@@ -1422,6 +1423,7 @@ lockRestoreHint:"On a new device: choose the encrypted backup exported from your
 lockNeedPass:"Enter a password with at least 8 characters.",
 lockNeedMatch:"The two passwords do not match.",
 lockWrong:"Wrong password.",
+    storeFail:"Couldn't save data — storage is blocked or full. Allow site data storage and try again.",
 lockBusy:"Encrypting…",
 chpwBtn:"Change password",
 chpwTitle:"Change password",
@@ -1736,6 +1738,7 @@ lockRestoreHint:"Sur un nouvel appareil : choisissez la sauvegarde chiffrée exp
 lockNeedPass:"Saisissez un mot de passe d'au moins 8 caractères.",
 lockNeedMatch:"Les deux mots de passe ne correspondent pas.",
 lockWrong:"Mot de passe incorrect.",
+    storeFail:"Impossible d'enregistrer les données — stockage bloqué ou complet. Autorisez le stockage du site et réessayez.",
 lockBusy:"Chiffrement…",
 chpwBtn:"Changer le mot de passe",
 chpwTitle:"Changer le mot de passe",
@@ -3751,14 +3754,14 @@ function lockSubmit(e){
       return deriveKey(pw,b64d(cur.salt),cur.iter||PBKDF2_ITER).then(function(k){
         sessKey=k; sessMeta={salt:cur.salt,iter:cur.iter||PBKDF2_ITER};
         return flushSaveNow();
-      }).then(function(){ startApp(); done(); });
+      }).then(function(ok){ if(ok===false){ lockFail(t('storeFail')); done(); return; } startApp(); done(); });
     }).catch(function(){ forgetKey(); lockFail(t('lockWrong')); done(); });
   }else{
     var salt=crypto.getRandomValues(new Uint8Array(16));
     deriveKey(pw,salt,PBKDF2_ITER).then(function(k){
       sessKey=k; sessMeta={salt:b64e(salt),iter:PBKDF2_ITER};
       return flushSaveNow();
-    }).then(function(){ startApp(); done(); }).catch(function(){ lockFail(t('lockWrong')); done(); });
+    }).then(function(ok){ if(ok===false){ lockFail(t('storeFail')); done(); return; } startApp(); done(); }).catch(function(){ lockFail(t('lockWrong')); done(); });
   }
 }
 function lockNow(){
@@ -3810,7 +3813,7 @@ function initLockScreen(){
         return deriveKey(pw,b64d(data.salt),data.iter||PBKDF2_ITER).then(function(k){
           sessKey=k; sessMeta={salt:data.salt,iter:data.iter||PBKDF2_ITER};
           return flushSaveNow();
-        }).then(function(){ LOCK.backupFile=null; startApp(); toast(t('lockRestored')); });
+        }).then(function(ok){ if(ok===false){ err.textContent=t('storeFail'); err.hidden=false; return; } LOCK.backupFile=null; startApp(); toast(t('lockRestored')); });
       });
     }).catch(function(e2){
       err.textContent=(e2&&e2.message==='bad')?t('importFail'):t('lockWrong'); err.hidden=false;
