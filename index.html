@@ -1142,6 +1142,32 @@ chpwOld:"كلمة السر الحالية",
 chpwNew:"كلمة السر الجديدة",
 chpwNew2:"تأكيد كلمة السر الجديدة",
 chpwDone:"تم تغيير كلمة السر بنجاح.",
+syncBtn:"المزامنة السحابية",
+syncTitle:"المزامنة السحابية (GitHub)",
+syncSub:"مزامنة تلقائية ومشفّرة بين أجهزتك عبر GitHub Gist. لا تُرفع البيانات إلا مشفّرة بكلمة سرّك، ويبقى رمز الوصول على هذا الجهاز فقط. استعمل كلمة السر نفسها على كل أجهزتك.",
+syncToken:"رمز الوصول GitHub (PAT)",
+syncTokenPh:"ghp_… أو github_pat_…",
+syncGist:"معرّف Gist (اختياري — يُنشأ تلقائياً)",
+syncGistPh:"اتركه فارغاً لإنشاء Gist جديد",
+syncEnable:"تفعيل المزامنة",
+syncEnabling:"جارٍ التفعيل…",
+syncNow:"مزامنة الآن",
+syncSyncing:"جارٍ المزامنة…",
+syncAuto:"المزامنة التلقائية",
+syncDisconnect:"فصل المزامنة",
+syncStatusOff:"المزامنة غير مفعّلة.",
+syncStatusOn:"المزامنة مفعّلة — آخر مزامنة:",
+syncNever:"لم تتم بعد",
+syncPushed:"تم رفع البيانات إلى السحاب.",
+syncPulled:"تم تحديث البيانات من السحاب.",
+syncUptodate:"البيانات متطابقة مع السحاب.",
+syncErrToken:"أدخل رمز وصول GitHub أولاً.",
+syncErrAuth:"رمز الوصول مرفوض — تأكّد من صلاحيته وصلاحية gist.",
+syncErrGist:"تعذّر الوصول إلى Gist — تأكّد من المعرّف.",
+syncErrNet:"تعذّر الوصول إلى GitHub — تحقّق من الشبكة.",
+syncPassDiff:"كلمة سر هذا الجهاز تختلف عن كلمة سر النسخة السحابية — تعذّر فتحها.",
+syncErrData:"محتوى المزامنة السحابية غير صالح.",
+syncDisconnected:"تم فصل المزامنة — تبقى بياناتك محلية.",
 lockRestored:"تمت الاستعادة",
 lockNoFile:"اختر ملف النسخة الاحتياطية أولاً.",
 lockNoCrypto:"متصفحك لا يدعم التشفير — افتح الموقع عبر HTTPS بمتصفح حديث.",
@@ -1458,6 +1484,32 @@ chpwOld:"Current password",
 chpwNew:"New password",
 chpwNew2:"Confirm new password",
 chpwDone:"Password changed successfully.",
+syncBtn:"Cloud sync",
+syncTitle:"Cloud sync (GitHub)",
+syncSub:"Automatic encrypted sync between your devices via GitHub Gist. Data is only ever uploaded encrypted with your password, and the access token stays on this device. Use the same password on all your devices.",
+syncToken:"GitHub access token (PAT)",
+syncTokenPh:"ghp_… or github_pat_…",
+syncGist:"Gist ID (optional — created automatically)",
+syncGistPh:"Leave empty to create a new Gist",
+syncEnable:"Enable sync",
+syncEnabling:"Enabling…",
+syncNow:"Sync now",
+syncSyncing:"Syncing…",
+syncAuto:"Auto sync",
+syncDisconnect:"Disconnect",
+syncStatusOff:"Sync is off.",
+syncStatusOn:"Sync is on — last sync:",
+syncNever:"not yet",
+syncPushed:"Data uploaded to the cloud.",
+syncPulled:"Data updated from the cloud.",
+syncUptodate:"Data matches the cloud.",
+syncErrToken:"Enter a GitHub access token first.",
+syncErrAuth:"Access token rejected — check that it is valid and has gist scope.",
+syncErrGist:"Cannot reach the Gist — check the ID.",
+syncErrNet:"Cannot reach GitHub — check your network.",
+syncPassDiff:"This device's password differs from the cloud copy's — it cannot be opened.",
+syncErrData:"The cloud sync content is invalid.",
+syncDisconnected:"Sync disconnected — your data stays local.",
 lockRestored:"Backup restored",
 lockNoFile:"Choose a backup file first.",
 lockNoCrypto:"Your browser does not support encryption — open the site over HTTPS in a modern browser.",
@@ -1774,6 +1826,32 @@ chpwOld:"Mot de passe actuel",
 chpwNew:"Nouveau mot de passe",
 chpwNew2:"Confirmer le nouveau mot de passe",
 chpwDone:"Mot de passe modifié avec succès.",
+syncBtn:"Synchronisation cloud",
+syncTitle:"Synchronisation cloud (GitHub)",
+syncSub:"Synchronisation automatique et chiffrée entre vos appareils via GitHub Gist. Les données ne sont envoyées que chiffrées avec votre mot de passe, et le jeton d'accès reste sur cet appareil. Utilisez le même mot de passe sur tous vos appareils.",
+syncToken:"Jeton d'accès GitHub (PAT)",
+syncTokenPh:"ghp_… ou github_pat_…",
+syncGist:"ID du Gist (facultatif — créé automatiquement)",
+syncGistPh:"Laissez vide pour créer un nouveau Gist",
+syncEnable:"Activer la synchronisation",
+syncEnabling:"Activation…",
+syncNow:"Synchroniser maintenant",
+syncSyncing:"Synchronisation…",
+syncAuto:"Synchronisation automatique",
+syncDisconnect:"Déconnecter",
+syncStatusOff:"Synchronisation désactivée.",
+syncStatusOn:"Synchronisation active — dernière synchro :",
+syncNever:"jamais",
+syncPushed:"Données envoyées vers le cloud.",
+syncPulled:"Données mises à jour depuis le cloud.",
+syncUptodate:"Les données correspondent au cloud.",
+syncErrToken:"Entrez d'abord un jeton d'accès GitHub.",
+syncErrAuth:"Jeton d'accès refusé — vérifiez qu'il est valide et comporte la portée gist.",
+syncErrGist:"Impossible d'atteindre le Gist — vérifiez l'ID.",
+syncErrNet:"Impossible d'atteindre GitHub — vérifiez votre réseau.",
+syncPassDiff:"Le mot de passe de cet appareil diffère de celui de la copie cloud — ouverture impossible.",
+syncErrData:"Le contenu de synchronisation cloud est invalide.",
+syncDisconnected:"Synchronisation déconnectée — vos données restent locales.",
 lockRestored:"Sauvegarde restaurée",
 lockNoFile:"Choisissez d'abord un fichier de sauvegarde.",
 lockNoCrypto:"Votre navigateur ne prend pas en charge le chiffrement — ouvrez le site en HTTPS avec un navigateur récent.",
@@ -1853,7 +1931,7 @@ function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
 var PBKDF2_ITER=310000;
 var CRYPTO_OK=!!(window.crypto&&window.crypto.subtle);
 var UNLOCKED=false;
-var sessKey=null,sessMeta=null;
+var sessKey=null,sessMeta=null,sessPw=null;
 var _dirty=false,_saveTimer=null;
 function b64e(b){var a=(b instanceof Uint8Array)?b:new Uint8Array(b),s='',i;for(i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
 function b64d(s){var b=atob(s),a=new Uint8Array(b.length),i;for(i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
@@ -1878,7 +1956,7 @@ function decryptEnvelope(env,password){
 function decryptWithKey(env){
   return crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(env.iv)},sessKey,b64d(env.ct)).then(function(pt){return JSON.parse(new TextDecoder().decode(pt))});
 }
-function forgetKey(){sessKey=null;sessMeta=null}
+function forgetKey(){sessKey=null;sessMeta=null;sessPw=null}
 function readTextFile(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=function(){rej(new Error('read'))};r.readAsText(file)})}
 
 /* ---------- dates ---------- */
@@ -2124,11 +2202,159 @@ function _writeEncrypted(){
 function save(){
   if(state&&typeof state==='object')state.savedAt=Date.now();
   _dirty=true;clearTimeout(_saveTimer);_saveTimer=setTimeout(function(){_writeEncrypted()},120);
+  syncSchedule();
   return true;
 }
 function flushSaveNow(){clearTimeout(_saveTimer);return _writeEncrypted()}
 window.addEventListener('pagehide',function(){if(_dirty)_writeEncrypted()});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&_dirty)_writeEncrypted()});
+
+/* ---------- cloud sync: GitHub Gist, end-to-end encrypted (AES-GCM via the password key) ---------- */
+var SYNC_KEY='dcc_sync_v1';
+var SYNC_FILE='dcc-sync.json';
+var syncCfg={token:'',gistId:'',auto:true,lastSync:0};
+var syncBusy=false,syncPushTimer=null,syncInterval=null;
+function syncLoad(){
+  try{
+    var raw=lsGet(SYNC_KEY); if(!raw) return;
+    var c=JSON.parse(raw); if(!c||typeof c!=='object') return;
+    syncCfg.token=(typeof c.token==='string')?c.token:'';
+    syncCfg.gistId=(typeof c.gistId==='string')?c.gistId:'';
+    syncCfg.auto=c.auto!==false;
+    syncCfg.lastSync=Number(c.lastSync)||0;
+  }catch(e){}
+}
+function syncSaveCfg(){ lsSet(SYNC_KEY,JSON.stringify(syncCfg)); }
+syncLoad();
+function syncConnected(){ return !!(syncCfg.token&&syncCfg.gistId); }
+function gistFetch(path,method,body){
+  if(!syncCfg.token) return Promise.reject(new Error('token'));
+  return fetch('https://api.github.com'+path,{
+    method:method||'GET',
+    headers:{'Authorization':'Bearer '+syncCfg.token,'Accept':'application/vnd.github+json','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'},
+    body:body?JSON.stringify(body):undefined
+  }).then(function(r){
+    if(r.status===401||r.status===403) throw new Error('auth');
+    if(r.status===404) throw new Error('notfound');
+    if(!r.ok) throw new Error('http'+r.status);
+    if(r.status===204) return null;
+    return r.json();
+  },function(){ throw new Error('net'); });
+}
+function syncEnsureGist(){
+  if(syncCfg.gistId) return Promise.resolve(syncCfg.gistId);
+  var files={}; files[SYNC_FILE]={content:'{}'};
+  return gistFetch('/gists','POST',{description:'Oussama Daily Command Center — encrypted sync',public:false,files:files}).then(function(g){
+    if(!g||!g.id) throw new Error('gist');
+    syncCfg.gistId=g.id; syncSaveCfg(); return g.id;
+  });
+}
+function syncReadRemote(){
+  return gistFetch('/gists/'+syncCfg.gistId).then(function(g){
+    var f=g&&g.files&&g.files[SYNC_FILE];
+    if(!f||typeof f.content!=='string'||!f.content) return null;
+    var p=null; try{ p=JSON.parse(f.content) }catch(e){ p=null }
+    if(!p||typeof p!=='object') throw new Error('data');
+    if(!p.env) return null;
+    if(p.env.enc!==1||typeof p.env.ct!=='string') throw new Error('data');
+    return p;
+  });
+}
+function syncWriteRemote(){
+  return encryptEnvelope(state).then(function(env){
+    var payload={v:1,ts:Date.now(),env:env};
+    var files={}; files[SYNC_FILE]={content:JSON.stringify(payload)};
+    return gistFetch('/gists/'+syncCfg.gistId,'PATCH',{files:files});
+  }).then(function(){ syncCfg.lastSync=Date.now(); syncSaveCfg(); });
+}
+function syncApplyRemote(p){
+  if(!sessPw) return Promise.reject(new Error('passdiff'));
+  return decryptEnvelope(p.env,sessPw).then(function(st){
+    if(!st||typeof st!=='object') throw new Error('data');
+    state=normalize(st); lang=state.lang;
+    return flushSaveNow();
+  }).then(function(ok){
+    if(ok===false) throw new Error('store');
+    syncCfg.lastSync=Date.now(); syncSaveCfg();
+    try{ applyDoc(); render(); }catch(e){}
+  });
+}
+/* last-write-wins by timestamp: remote newer → pull, local newer → push */
+function syncNow(){
+  if(syncBusy) return Promise.resolve(null);
+  if(!UNLOCKED||!sessKey||!syncCfg.token||!syncCfg.gistId) return Promise.resolve(null);
+  syncBusy=true;
+  var done=function(r){ syncBusy=false; syncStatusPaint(); return r; };
+  var fail=function(e){ syncBusy=false; syncStatusPaint(); throw e; };
+  return syncReadRemote().then(function(p){
+    var remoteTs=(p&&Number(p.ts))||0;
+    var localTs=(state&&Number(state.savedAt))||0;
+    if(p&&remoteTs>syncCfg.lastSync&&remoteTs>localTs){
+      return syncApplyRemote(p).then(function(){ return 'pulled'; });
+    }
+    if(localTs>remoteTs){
+      return syncWriteRemote().then(function(){ return 'pushed'; });
+    }
+    if(p&&remoteTs>syncCfg.lastSync){ syncCfg.lastSync=remoteTs; syncSaveCfg(); }
+    return 'uptodate';
+  }).then(done,fail);
+}
+function syncErrMsg(e){
+  var m=(e&&e.message)||'';
+  if(m==='token') return t('syncErrToken');
+  if(m==='auth') return t('syncErrAuth');
+  if(m==='notfound'||m==='gist') return t('syncErrGist');
+  if(m==='passdiff') return t('syncPassDiff');
+  if(m==='data') return t('syncErrData');
+  if(m==='store') return t('storeFail');
+  return t('syncErrNet');
+}
+function syncRun(why){
+  if(!syncConnected()||!UNLOCKED) return;
+  syncNow().then(function(r){
+    if(!r) return;
+    if(why==='manual') toast(r==='pulled'?t('syncPulled'):(r==='pushed'?t('syncPushed'):t('syncUptodate')));
+  }).catch(function(e){
+    if(why==='manual') toast(syncErrMsg(e));
+  });
+}
+function syncSchedule(){
+  if(!syncCfg.auto||!syncConnected()) return;
+  clearTimeout(syncPushTimer);
+  syncPushTimer=setTimeout(function(){ syncRun('auto'); },10000);
+}
+function syncScheduleSoon(){
+  if(!syncCfg.auto||!syncConnected()) return;
+  clearTimeout(syncPushTimer);
+  syncPushTimer=setTimeout(function(){ syncRun('auto'); },2500);
+}
+function syncStartTimers(){
+  if(syncInterval) return;
+  syncInterval=setInterval(function(){
+    if(syncCfg.auto&&syncConnected()&&UNLOCKED) syncRun('auto');
+  },60000);
+}
+function syncBoot(){
+  syncStartTimers();
+  if(syncConnected()) setTimeout(function(){ syncRun('boot'); },2500);
+}
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='visible') syncScheduleSoon();
+});
+function fmtSyncTime(ts){
+  try{
+    var loc=(lang==='ar')?'ar-MA':(lang==='fr')?'fr-FR':'en-GB';
+    return new Date(ts).toLocaleString(loc);
+  }catch(e){ return new Date(ts).toISOString().slice(0,16).replace('T',' '); }
+}
+function syncStatusText(){
+  if(!syncConnected()) return t('syncStatusOff');
+  return t('syncStatusOn')+' '+(syncCfg.lastSync?fmtSyncTime(syncCfg.lastSync):t('syncNever'));
+}
+function syncStatusPaint(){
+  var el=document.getElementById('syncStatus'); if(!el) return;
+  el.textContent=syncStatusText();
+}
 var pendingMigration=false;
 var BOOT={mode:'setup',env:null};
 (function boot(){
@@ -3033,6 +3259,7 @@ function renderStats(){
     '<div class="row mt noprint">'+
       '<button class="btn btn-primary" type="button" data-act="export" data-fk="btnExport">'+esc(t('exportData'))+'</button>'+
       '<button class="btn" type="button" data-act="import" data-fk="btnImport">'+esc(t('importData'))+'</button>'+
+      '<button class="btn" type="button" data-act="sync-open" data-fk="btnSync">'+esc(t('syncBtn'))+'</button>'+
       '<button class="btn" type="button" data-act="print">'+esc(t('print'))+'</button>'+
       '<button class="btn btn-danger" type="button" data-act="reset" data-fk="btnReset">'+esc(t('resetAll'))+'</button>'+
     '</div>'+
@@ -3163,13 +3390,121 @@ function chpwSave(){
       return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(JSON.stringify(state))).then(function(ct){
         var env={v:2,enc:1,alg:'AES-GCM',kdf:'PBKDF2-SHA256',iter:PBKDF2_ITER,salt:b64e(salt),iv:b64e(iv),theme:(state&&state.theme)||'dark',lang:(state&&state.lang)||'ar',ct:b64e(ct)};
         if(!lsSet(KEY,JSON.stringify(env))) throw new Error('store');
-        sessKey=k; sessMeta={salt:env.salt,iter:PBKDF2_ITER};
+        sessKey=k; sessMeta={salt:env.salt,iter:PBKDF2_ITER}; sessPw=np;
         _dirty=false; clearTimeout(_saveTimer);
       });
     });
   }).then(function(){
     closeModal(); toast(t('chpwDone'));
+    syncForcePush();
   }).catch(function(){ fail(t('lockWrong')); });
+}
+/* ---------------- cloud sync modal ---------------- */
+function openSync(){
+  var m=document.getElementById('modal'); if(!m) return;
+  var eye=function(id){
+    return '<button type="button" class="lock-eye" data-eye="'+id+'" aria-pressed="false" aria-label="">'+
+      '<svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>'+
+      '<svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg></button>';
+  };
+  var html='<div class="box">'+
+    '<div class="row-between"><h2 id="modalTtl">'+esc(t('syncTitle'))+'</h2>'+
+      '<button class="iconbtn" type="button" data-act="modal-close" data-fk="syncClose" aria-label="'+esc(t('close'))+'">✕</button></div>'+
+    '<p class="sub">'+esc(t('syncSub'))+'</p>';
+  if(!syncConnected()){
+    html+='<div class="field mt"><label for="syncToken">'+esc(t('syncToken'))+'</label>'+
+      '<div class="lock-pw"><input id="syncToken" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="'+esc(t('syncTokenPh'))+'" aria-label="'+esc(t('syncToken'))+'">'+eye('syncToken')+'</div></div>'+
+      '<div class="field mt"><label for="syncGist">'+esc(t('syncGist'))+'</label>'+
+      '<input class="tin" id="syncGist" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="'+esc(t('syncGistPh'))+'" aria-label="'+esc(t('syncGist'))+'"></div>'+
+      '<p id="syncErr" class="lock-err" role="alert" hidden></p>'+
+      '<div class="row mt"><button class="btn btn-primary" type="button" data-act="sync-enable" data-fk="syncEnable">'+esc(t('syncEnable'))+'</button>'+
+      '<button class="btn" type="button" data-act="modal-close" data-fk="syncCancel">'+esc(t('close'))+'</button></div>';
+  }else{
+    html+='<p class="note" id="syncStatus">'+esc(syncStatusText())+'</p>'+
+      '<div class="row mt"><button class="btn btn-primary" type="button" data-act="sync-now" data-fk="syncNowBtn">'+esc(t('syncNow'))+'</button>'+
+      '<button class="btn btn-danger" type="button" data-act="sync-off" data-fk="syncOff">'+esc(t('syncDisconnect'))+'</button>'+
+      '<button class="btn" type="button" data-act="modal-close" data-fk="syncCancel2">'+esc(t('close'))+'</button></div>'+
+      '<label class="row mt" style="gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="syncAutoChk" data-act="sync-auto" data-fk="syncAutoChk"'+(syncCfg.auto?' checked':'')+'> '+esc(t('syncAuto'))+'</label>';
+  }
+  html+='</div>';
+  m.innerHTML=html;
+  m.hidden=false;
+  var ee=m.querySelectorAll('.lock-eye'),i,inp;
+  for(i=0;i<ee.length;i++){
+    inp=document.getElementById(ee[i].getAttribute('data-eye'));
+    if(inp) inp.setAttribute('aria-label',t('lockShow'));
+    ee[i].onclick=function(){
+      var el=document.getElementById(this.getAttribute('data-eye'));
+      if(!el) return;
+      el.type=(el.type==='password')?'text':'password';
+      this.classList.toggle('on',el.type==='text');
+      this.setAttribute('aria-pressed',el.type==='text'?'true':'false');
+      this.setAttribute('aria-label',t(el.type==='text'?'lockHide':'lockShow'));
+      try{el.focus()}catch(e){}
+    };
+  }
+  var ti=document.getElementById('syncToken');
+  if(ti){
+    ti.onkeydown=function(e){ if(e&&e.key==='Enter'){ e.preventDefault(); syncEnable(); } };
+    try{ti.focus()}catch(e){}
+  }
+  var gi=document.getElementById('syncGist');
+  if(gi) gi.onkeydown=function(e){ if(e&&e.key==='Enter'){ e.preventDefault(); syncEnable(); } };
+}
+function syncEnable(){
+  var m=document.getElementById('modal'); if(!m) return;
+  var tokEl=document.getElementById('syncToken'), gistEl=document.getElementById('syncGist'), err=document.getElementById('syncErr');
+  var btn=m.querySelector('[data-act="sync-enable"]');
+  function fail(msg){ if(err){err.textContent=msg;err.hidden=false;} if(btn){btn.disabled=false;btn.textContent=t('syncEnable');} }
+  if(err) err.hidden=true;
+  var tok=tokEl?String(tokEl.value).trim():'';
+  var gid=gistEl?String(gistEl.value).trim().replace(/[^0-9a-fA-F]/g,''):'';
+  if(tok.length<20){ fail(t('syncErrToken')); return; }
+  if(btn){btn.disabled=true;btn.textContent=t('syncEnabling');}
+  var prev={token:syncCfg.token,gistId:syncCfg.gistId,lastSync:syncCfg.lastSync};
+  syncCfg.token=tok; syncCfg.gistId=gid; syncCfg.lastSync=0; syncSaveCfg();
+  gistFetch('/user').then(function(u){
+    if(!u||!u.login) throw new Error('auth');
+    return syncEnsureGist();
+  }).then(function(){
+    return syncReadRemote().then(function(p){
+      if(p){
+        var remoteTs=Number(p.ts)||0, localTs=(state&&Number(state.savedAt))||0;
+        if(remoteTs>localTs) return syncApplyRemote(p).then(function(){ return 'pulled'; });
+      }
+      return syncWriteRemote().then(function(){ return 'pushed'; });
+    });
+  }).then(function(r){
+    closeModal();
+    toast(r==='pulled'?t('syncPulled'):t('syncPushed'));
+    syncStartTimers();
+    render();
+  }).catch(function(e){
+    syncCfg.token=prev.token; syncCfg.gistId=prev.gistId; syncCfg.lastSync=prev.lastSync; syncSaveCfg();
+    fail(syncErrMsg(e));
+  });
+}
+function syncManual(){
+  var btn=document.querySelector('[data-act="sync-now"]');
+  if(btn){btn.disabled=true;btn.textContent=t('syncSyncing');}
+  syncNow().then(function(r){
+    if(btn){btn.disabled=false;btn.textContent=t('syncNow');}
+    syncStatusPaint();
+    if(r) toast(r==='pulled'?t('syncPulled'):(r==='pushed'?t('syncPushed'):t('syncUptodate')));
+  }).catch(function(e){
+    if(btn){btn.disabled=false;btn.textContent=t('syncNow');}
+    toast(syncErrMsg(e));
+  });
+}
+function syncDisconnect(){
+  syncCfg.token=''; syncCfg.gistId=''; syncCfg.lastSync=0; syncSaveCfg();
+  openSync(); toast(t('syncDisconnected'));
+}
+/* after a password change the cloud copy must be re-encrypted with the new password */
+function syncForcePush(){
+  if(!syncConnected()||!sessKey||syncBusy) return;
+  syncBusy=true;
+  syncWriteRemote().catch(function(){}).then(function(){ syncBusy=false; syncStatusPaint(); });
 }
 /* ================= TIMER ================= */
 function modeSeconds(mode){
@@ -3406,6 +3741,10 @@ document.addEventListener('click',function(e){
   }
   if(act==='lock'){ lockNow(); return; }
   if(act==='chpw'){ openChpw(); return; }
+  if(act==='sync-open'){ openSync(); return; }
+  if(act==='sync-enable'){ syncEnable(); return; }
+  if(act==='sync-now'){ syncManual(); return; }
+  if(act==='sync-off'){ syncDisconnect(); return; }
   if(act==='chpw-save'){ chpwSave(); return; }
   if(act==='log-prayer'){ go('worship',{user:true}); return; }
   if(act==='drawer-open'){ openDrawer(); return; }
@@ -3540,6 +3879,11 @@ document.addEventListener('change',function(e){
   var act=el.getAttribute('data-act'); if(!act) return;
   pendingFk=el.getAttribute('data-fk');
 
+  if(act==='sync-auto'){
+    syncCfg.auto=!!el.checked; syncSaveCfg();
+    if(syncCfg.auto) syncScheduleSoon();
+    return;
+  }
   if(act==='habit'){
     var i=parseInt(el.getAttribute('data-i'),10);
     var d=day(); d.habits[i]=el.checked; save(); render(); return;
@@ -3757,6 +4101,7 @@ function startApp(){
   }else{
     applyDoc(); restoreTimer(); render();
   }
+  syncBoot();
 }
 function lockFail(m){
   var err=document.getElementById('lockErr'); err.textContent=m; err.hidden=false;
@@ -3782,14 +4127,14 @@ function lockSubmit(e){
     decryptEnvelope(cur,pw).then(function(st){
       state=normalize(st); lang=state.lang;
       return deriveKey(pw,b64d(cur.salt),cur.iter||PBKDF2_ITER).then(function(k){
-        sessKey=k; sessMeta={salt:cur.salt,iter:cur.iter||PBKDF2_ITER};
+        sessKey=k; sessMeta={salt:cur.salt,iter:cur.iter||PBKDF2_ITER}; sessPw=pw;
         return flushSaveNow();
       }).then(function(ok){ if(ok===false){ lockFail(t('storeFail')); done(); return; } startApp(); done(); });
     }).catch(function(){ forgetKey(); lockFail(t('lockWrong')); done(); });
   }else{
     var salt=crypto.getRandomValues(new Uint8Array(16));
     deriveKey(pw,salt,PBKDF2_ITER).then(function(k){
-      sessKey=k; sessMeta={salt:b64e(salt),iter:PBKDF2_ITER};
+      sessKey=k; sessMeta={salt:b64e(salt),iter:PBKDF2_ITER}; sessPw=pw;
       return flushSaveNow();
     }).then(function(ok){ if(ok===false){ lockFail(t('storeFail')); done(); return; } startApp(); done(); }).catch(function(){ lockFail(t('lockWrong')); done(); });
   }
@@ -3841,7 +4186,7 @@ function initLockScreen(){
       return decryptEnvelope(data,pw).then(function(st){
         state=normalize(st); lang=state.lang;
         return deriveKey(pw,b64d(data.salt),data.iter||PBKDF2_ITER).then(function(k){
-          sessKey=k; sessMeta={salt:data.salt,iter:data.iter||PBKDF2_ITER};
+          sessKey=k; sessMeta={salt:data.salt,iter:data.iter||PBKDF2_ITER}; sessPw=pw;
           return flushSaveNow();
         }).then(function(ok){ if(ok===false){ err.textContent=t('storeFail'); err.hidden=false; return; } LOCK.backupFile=null; startApp(); toast(t('lockRestored')); });
       });
